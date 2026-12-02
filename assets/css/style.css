@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chapada Diamantina Oficial — design system
+   Chapada Diamantina Oficial - design system
    Mobile-first. Tokens no :root. Componentes agrupados.
    ========================================================================== */
 
@@ -1981,4 +1981,91 @@ button:disabled { cursor: default; opacity: 0.4; }
 
 @media (max-width: 39.99rem) {
   .reviews-nav .carousel__dots { display: none; }
+}
+
+/* ---------- 31. Famosos que confiaram em nós ---------- */
+.famosos { display: grid; gap: var(--s4); margin-top: var(--s5); }
+.famoso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--white);
+}
+.famoso__fotos { display: grid; gap: var(--s2); }
+.famoso__fotos--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.famoso__fotos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+.famoso__fotos--duo img { aspect-ratio: 3 / 4; }
+.famoso__body h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+.famoso__body p { margin-top: var(--s2); color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.6; }
+.famoso__body .btn { margin-top: var(--s3); }
+
+@media (min-width: 56rem) {
+  .famosos { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .famoso__body { display: flex; flex-direction: column; flex: 1; }
+  .famoso__body .btn { margin-top: auto; align-self: flex-start; }
+}
+
+/* ---------- 32. Dúvidas frequentes das páginas de roteiro ---------- */
+.route-faq__intro {
+  max-width: 62ch;
+  margin-bottom: var(--s3);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.faq-closing {
+  margin-top: var(--s5);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--teal-050);
+}
+.faq-closing h3 {
+  margin: 0 0 var(--s2);
+  color: var(--green-900);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.25;
+}
+.faq-closing p { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.6; }
+.faq-closing p + p { margin-top: var(--s2); }
+
+/* ---------- 33. Preço alternativo (Rotas das Cachoeiras) ---------- */
+.route-card__price--alt {
+  margin-top: 0.35rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.route-card__price--alt strong { color: var(--ink); font-size: 1.1rem; }
+.booking__price--alt { margin-top: 0; }
+.booking__price--alt strong { color: var(--ink); font-size: 1.35rem; }
+
+/* ---------- 34. Lista dentro do dia a dia e grade de três fotos ---------- */
+.day-item__body ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: var(--s2) 0 var(--s3);
+  padding-left: 1.15rem;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.day-item__body ul li { list-style: disc; }
+
+@media (min-width: 40rem) {
+  .story-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

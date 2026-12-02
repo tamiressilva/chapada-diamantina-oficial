@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chapada Diamantina Oficial — fonte única de dados
+   Chapada Diamantina Oficial - fonte única de dados
    Usado pela home (cards + filtro), pelas páginas de roteiro e pelo modal
    de passeios de 1 dia. Conteúdo preservado do site original.
    ========================================================================== */
@@ -21,6 +21,74 @@
   function wa(text) {
     return "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(text);
   }
+
+  /* ------------------------------------------------------------------
+     DÚVIDAS FREQUENTES DO VALE DO PATI (iguais nas duas páginas)
+     ------------------------------------------------------------------ */
+  var PATI_FAQ = {
+    title: "Dúvidas frequentes",
+    intro: "Antes de reservar sua aventura, confira algumas informações importantes sobre nossos roteiros e toda a logística da experiência.",
+    items: [
+      {
+        q: "Qual é a diferença entre o roteiro de 3 dias e a travessia de 5 dias?",
+        paras: [
+          "Temos duas experiências diferentes no Vale do Pati:",
+          { strong: "Roteiro de 3 dias - Circuito:", text: " É um roteiro circular, no qual começamos e terminamos em Mucugê, retornando ao mesmo ponto de partida." },
+          { strong: "Roteiro de 5 dias - Travessia:", text: " É uma experiência mais completa, na qual atravessamos o Vale do Pati, passando por diferentes regiões e conhecendo mais profundamente suas paisagens. Nessa modalidade, começamos em Mucugê e finalizamos em Andaraí." }
+        ]
+      },
+      {
+        q: "Como funciona a hospedagem na travessia de 5 dias?",
+        paras: [
+          "Durante os cinco dias, teremos três hospedagens diferentes, todas em casas de moradores nativos do Vale do Pati. Nossa programação inclui hospedagem em:"
+        ],
+        list: ["Igrejinha.", "Dona Raquel.", "Senhor Eduardo."],
+        after: "Cada hospedagem proporciona uma experiência diferente, permitindo conhecer de perto a hospitalidade e o modo de vida dos moradores nativos."
+      },
+      {
+        q: "São cinco dias sem sinal de celular?",
+        paras: ["Sim! Durante praticamente toda a travessia, ficamos sem sinal de telefonia celular. É uma oportunidade de se desconectar um pouco da rotina e aproveitar intensamente a natureza, as montanhas e a experiência no Vale do Pati."]
+      },
+      {
+        q: "Wendell, mas você tem sinal de celular lá?",
+        paras: ["Sim! Eu tenho comunicação durante a atividade por meio dos equipamentos e recursos disponíveis para a nossa operação. Antes de iniciar a travessia, vocês poderão deixar o contato de um familiar. Caso seja necessário, poderemos enviar uma mensagem ou realizar uma ligação para informar como vocês estão. Assim, seus familiares também terão uma referência de contato durante a experiência."]
+      },
+      {
+        q: "Vocês buscam os turistas na pousada?",
+        paras: ["Sim! Organizamos toda a logística para buscar vocês diretamente na pousada, no horário combinado, e seguir até o início da trilha."]
+      },
+      {
+        q: "Que horas começa o trekking?",
+        paras: ["Geralmente, iniciamos nossa caminhada por volta das 7h da manhã."]
+      },
+      {
+        q: "Tem lanche todos os dias durante a trilha?",
+        paras: ["Sim! O pacote inclui alimentação durante os dias de caminhada. Preparamos lanches para vocês aproveitarem durante o percurso. Vocês também podem conferir algumas opções nas fotos que disponibilizamos. Sua preocupação será apenas com os itens pessoais, como roupas, produtos de higiene e medicamentos de uso contínuo, caso utilize."]
+      },
+      {
+        q: "As casas dos moradores nativos têm energia e banheiro?",
+        paras: ["Sim! As casas de apoio possuem energia elétrica e banheiro. A hospedagem inclui:"],
+        list: ["Café da manhã.", "Jantar.", "Hospedagem nas casas dos moradores nativos.", "Lanche durante as caminhadas."]
+      },
+      {
+        q: "Qual é a melhor época para conhecer o Vale do Pati?",
+        paras: [
+          "Cada estação do ano proporciona uma experiência diferente. O Vale do Pati é bonito durante todo o ano, mas recomendamos evitar períodos de chuvas muito intensas.",
+          { strong: "Março e abril - Época das quaresmeiras:", text: " Um dos períodos mais especiais. As quaresmeiras florescem e deixam as paisagens do vale com tons de roxo, criando cenários incríveis." },
+          { strong: "Junho - Frio e forró no Vale:", text: " É uma época mais fria, mas muito agradável para conhecer a região. Dependendo da programação local, também é possível aproveitar um forró e vivenciar a cultura dos moradores." },
+          { strong: "Novembro - Início do período chuvoso:", text: " A partir da segunda quinzena de novembro, as chuvas podem começar a aparecer com mais frequência. É importante acompanhar as condições climáticas antes da viagem." },
+          "Nossa recomendação: escolha a época considerando o tipo de experiência que deseja viver e sempre respeitando as condições climáticas e de segurança das trilhas."
+        ]
+      }
+    ],
+    closing: {
+      title: "Mais do que uma travessia, uma experiência de vida!",
+      paras: [
+        "São cinco dias conhecendo paisagens extraordinárias, dormindo em casas de moradores nativos, atravessando montanhas e vivendo momentos longe da correria da cidade.",
+        "Nossa equipe organiza a logística para que você tenha uma experiência segura, confortável e inesquecível no coração da Chapada Diamantina."
+      ]
+    }
+  };
 
   /* ------------------------------------------------------------------
      ROTEIROS
@@ -92,7 +160,6 @@
       includes: [
         "Café da manhã todos os dias",
         "Hospedagem nas cidades-base",
-        "Almoço nos dias de passeio",
         "Lanche na trilha",
         "Guia nativo durante todo o roteiro",
         "Transporte entre cidades e passeios",
@@ -112,7 +179,7 @@
       slug: "vale-do-pati-3-dias",
       file: "roteiros/vale-do-pati-3-dias.html",
       name: "Vale do Pati",
-      title: "Vale do Pati — Circuito",
+      title: "Vale do Pati - Circuito",
       daysLabel: "Circuito · 3 dias",
       duration: "3 dias",
       days: 3,
@@ -152,7 +219,12 @@
       daysPlan: [
         ["Dia 1", "Entrada no Vale do Pati", "Começamos pela Vila do Guiné, um dos principais acessos ao vale. Subida da Serra dos Aleixos, travessia pelos Gerais do Rio Preto, contemplação das paisagens e dos grandes paredões e visita aos mirantes do Cachoeirão por cima, com paradas para fotografias. Ao final do dia, chegada à primeira casa de apoio: noite de descanso e contato com a hospitalidade dos moradores nativos.", "assets/img/pati-mirante.webp", "Mirante do Vale do Pati"],
         ["Dia 2", "Morro do Castelo e cachoeiras", "O dia é da Gruta do Castelo, uma passagem natural por dentro da montanha, com mirantes do vale pelo caminho. Também é dia de conhecer as cachoeiras do Rio Pati, conforme as condições. No fim do dia, retorno à casa de apoio para jantar e descansar.", "assets/img/pati-gruta.webp", "Gruta do Castelo, no Vale do Pati"],
-        ["Dia 3", "Cachoeirão por cima e retorno", "Após o café da manhã, o Cachoeirão por cima: um paredão rochoso com aprox. 280 metros de altura. Caminhada pelos campos e gerais do vale, com contemplação das paredes do cânion e, principalmente após períodos de chuva, de diversas quedas d'água pelo caminho. Paradas para fotografias e lanche, e retorno pela trilha até a Vila do Guiné.", "assets/img/pati-cachoeira.webp", "Cachoeira no Vale do Pati"]
+        ["Dia 3", "Mirante do Pati e retorno", [
+          "Após o café da manhã, organizaremos nossas mochilas e nos despediremos da casa de apoio onde passamos nossas duas noites de hospedagem.",
+          "Iniciaremos nossa caminhada de retorno, passando pelo Mirante do Pati, um dos pontos mais especiais da região. Teremos a oportunidade de contemplar uma vista incrível das montanhas, dos vales e dos grandes paredões da Chapada Diamantina.",
+          "Depois de aproveitar esse cenário e registrar nossas últimas fotografias, seguiremos diretamente pela trilha de retorno até o ponto de encontro com nosso carro.",
+          "Assim, encerraremos nossos três dias de aventura no Vale do Pati, levando conosco lembranças de paisagens extraordinárias, experiências únicas e momentos inesquecíveis na Chapada Diamantina."
+        ], "assets/img/mirante-pati-vista.webp", "Mirante do Pati"]
       ],
       summary: {
         title: "Informações do circuito",
@@ -185,6 +257,7 @@
         "Depois de fechar o trekking, você recebe pelo WhatsApp uma ficha completa com todas as orientações, incluindo a lista detalhada do que levar."
       ],
       priceNote: "Parcela em até 6x no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o circuito.",
+      faq: PATI_FAQ,
       waText: "Olá, Wendell! Vi o Circuito do Vale do Pati de 3 dias no site e quero esse roteiro!"
     },
 
@@ -192,7 +265,7 @@
       slug: "vale-do-pati-5-dias",
       file: "roteiros/vale-do-pati-5-dias.html",
       name: "Vale do Pati",
-      title: "Vale do Pati — Travessia",
+      title: "Vale do Pati - Travessia",
       daysLabel: "Travessia · 5 dias",
       duration: "5 dias",
       days: 5,
@@ -212,7 +285,7 @@
       chips: ["Guiné a Andaraí", "Cachoeirão por cima", "4 noites no vale"],
       facts: [
         ["Duração", "5 dias e 4 noites"],
-        ["Caminhada", "60 a 68 km"],
+        ["Caminhada", "64 km"],
         ["Percurso", "Do Guiné a Andaraí"],
         ["Pernoite", "Casas de nativos"],
         ["Dificuldade", "Difícil"]
@@ -227,12 +300,26 @@
         ["assets/img/pati-por-do-sol.webp", "Pôr do sol no Vale do Pati", "Pôr do sol no vale"],
         ["assets/img/cachoeirao-por-cima-1.webp", "Cachoeirão, no Vale do Pati", "Cachoeirão por cima"],
         ["assets/img/cachoeirao-por-cima-2.webp", "Cachoeirão, no Vale do Pati", "Cachoeirão por cima"],
-        ["assets/img/cachoeirao-por-cima-3.webp", "Cachoeirão, no Vale do Pati", "Cachoeirão por cima"]
+        ["assets/img/cachoeirao-por-cima-3.webp", "Cachoeirão, no Vale do Pati", "Cachoeirão por cima"],
+        ["assets/img/pati-cafe-da-manha.webp", "Mesa de café da manhã na casa de apoio do Vale do Pati, com cuscuz, banana cozida, batata-doce, bolos e pães", "Café da manhã na casa de apoio"],
+        ["assets/img/pati-jantar-refeitorio.webp", "Grupo jantando à noite no refeitório da casa de apoio do Vale do Pati", "Jantar na casa de apoio"],
+        ["assets/img/pati-refeitorio-dia.webp", "Grupo à mesa durante o dia no refeitório da casa de apoio do Vale do Pati", "Refeição na casa de apoio"],
+        ["assets/img/pati-lanche-trilha.webp", "Lanche montado sobre uma pedra na trilha do Vale do Pati, com fogareiro e panela de café", "Lanche na trilha"],
+        ["assets/img/pati-fogao-casa-apoio.webp", "Fogão a lenha com as panelas do jantar e a cozinheira da casa de apoio do Vale do Pati", "Fogão a lenha da casa de apoio"],
+        ["assets/img/mirante-pati-grupo.webp", "Grupo de clientes no Mirante do Pati, com arco-íris sobre o vale", "Mirante do Pati"],
+        ["assets/img/mirante-pati-cliente.webp", "Cliente de braços abertos sobre uma pedra no Mirante do Pati", "Mirante do Pati"]
       ],
       daysPlan: [
-        ["Dia 1", "Entrada pelo Guiné e Mirante do Pati", "Saída do povoado do Guiné, subida pela Serra dos Aleixos e travessia pelos Gerais do Rio Preto. Passagem pelo Mirante da Rampa e descida para o interior do Pati, com possibilidade de cachoeiras do Rio Pati conforme o horário e as condições. Primeira noite em casa de apoio, com jantar e descanso.", "assets/img/pati-mirante.webp", "Mirante do Vale do Pati"],
-        ["Dia 2", "Cachoeirão por cima", "O dia é do Cachoeirão por cima, um cânion com paredões de aprox. 280 m. Caminhada pelos campos e gerais, mirantes do Cachoeirão e, especialmente no período de chuvas, diversas quedas d'água pelo caminho, com paradas para fotos e lanche. Segunda noite em hospedagem dentro do Vale.", "assets/img/pati-cachoeira.webp", "Cachoeira no Vale do Pati"],
-        ["Dia 3", "Morro do Castelo e sua gruta", "Subida desafiadora ao Morro do Castelo, com trechos íngremes e passagens entre pedras, e travessia pela Gruta do Castelo. No topo, mirantes com vista de 360 graus do vale. No retorno, possibilidade de banho no Rio Pati. Terceira noite em casa de apoio.", "assets/img/pati-gruta.webp", "Gruta do Castelo, no Vale do Pati"],
+        ["Dia 1", "Entrada pelo Guiné e Mirante do Pati", "Saída do povoado do Guiné, subida pela Serra dos Aleixos e travessia pelos Gerais do Rio Preto. Passagem pelo Mirante da Rampa e descida para o interior do Pati, com possibilidade de cachoeiras do Rio Pati conforme o horário e as condições. Primeira noite em casa de apoio, com jantar e descanso.", "assets/img/mirante-pati-vista.webp", "Vista do Vale do Pati a partir do Mirante do Pati"],
+        ["Dia 2", "Cachoeirão por cima", "O dia é do Cachoeirão por cima, um cânion com paredões de aprox. 280 m. Caminhada pelos campos e gerais, mirantes do Cachoeirão e, especialmente no período de chuvas, diversas quedas d'água pelo caminho, com paradas para fotos e lanche. Segunda noite em hospedagem dentro do Vale.", "assets/img/pati-cliente-ponta-da-pedra.webp", "Cliente sentada na ponta de uma pedra alta"],
+        ["Dia 3", "Mirante do Castelo e Cachoeiras", [
+          "Após o café da manhã, iniciaremos nosso terceiro dia de aventura explorando mais algumas das belezas naturais do Vale do Pati.",
+          "Nossa primeira parada será no Mirante do Castelo, onde poderemos contemplar uma vista incrível das montanhas, dos vales e dos grandes paredões da região.",
+          "Depois de aproveitar o visual, seguiremos para conhecer algumas cachoeiras do vale, com oportunidades para tomar banho e relaxar em meio à natureza:",
+          ["Cachoeira do Calixto", "Cachoeira da Altina", "Cachoeira das Bananeiras"],
+          "Será um dia especial para aproveitar as águas naturais, registrar fotografias e viver mais momentos de conexão com a natureza.",
+          "Após as visitas, seguiremos para nossa hospedagem, onde poderemos descansar e aproveitar mais uma noite no coração do Vale do Pati."
+        ], "assets/img/pati-gruta.webp", "Gruta do Castelo, no Vale do Pati"],
         ["Dia 4", "Pati de Baixo e Poço da Árvore", "Um dia mais tranquilo, na região menos movimentada do vale. Caminhada pelo interior do Pati, visita ao Poço da Árvore, banhos nas piscinas naturais e contato com a comunidade local. Quarta noite no Vale.", "assets/img/pati-rio.webp", "Rio Pati cortando o vale"],
         ["Dia 5", "Ladeira do Império e saída por Andaraí", "A travessia termina pela histórica Ladeira do Império, antigo caminho de tropeiros e moradores, entre caminhos de pedra e as paisagens da Serra do Sincorá. Mirantes com vista para Andaraí e descida até a cidade, onde a travessia se encerra.", "assets/img/pati-por-do-sol.webp", "Paisagem do Vale do Pati"]
       ],
@@ -240,7 +327,7 @@
         title: "Informações da travessia",
         items: [
           ["Duração", "5 dias e 4 noites"],
-          ["Caminhada", "60 a 68 km, conforme a variante do percurso"],
+          ["Caminhada", "64 km"],
           ["Dificuldade", "Difícil"],
           ["Preparo", "Exige bom condicionamento físico"],
           ["Atrativos", "Mirante da Rampa · Gerais do Rio Preto · Cachoeirão por cima"],
@@ -265,6 +352,7 @@
         "A composição do pacote desta travessia é confirmada na contratação. Chama no WhatsApp que o Wendell passa tudo o que está incluído, conforme a sua data e o seu grupo."
       ],
       priceNote: "Parcela em até 6x no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre a travessia.",
+      faq: PATI_FAQ,
       waText: "Olá, Wendell! Vi a Travessia do Vale do Pati de 5 dias no site e quero esse roteiro!"
     },
 
@@ -329,7 +417,6 @@
       includes: [
         "Café da manhã todos os dias",
         "Hospedagem nas cidades-base",
-        "Almoço nos dias de passeio",
         "Lanche na trilha",
         "Guia nativo durante todo o roteiro",
         "Transporte entre cidades e passeios",
@@ -365,10 +452,10 @@
       levels: ["leve"],
       levelText: "Leve",
       levelChip: "Leve, com um dia exigente",
-      price: null,
-      priceLabel: "Consultar",
-      priceDetail: "no WhatsApp",
-      priceConsult: true,
+      price: 2800,
+      priceLabel: "R$ 2.800",
+      priceDetail: "por pessoa",
+      priceConsult: false,
       bases: "Base em Ibicoara",
       group: "Grupo pequeno",
       cover: "assets/img/poco-encantado-capa.webp",
@@ -412,7 +499,7 @@
         "Hospedagem nas cidades-base",
         "Transporte da pousada até os passeios",
         "Café da manhã todos os dias",
-        "Almoço e lanche na trilha",
+        "Lanche na trilha",
         "Guia nativo e fotos da viagem"
       ],
       goodToKnow: [],
@@ -434,10 +521,13 @@
       levels: ["moderado"],
       levelText: "Moderado",
       levelChip: "Moderado a difícil",
-      price: 600,
-      priceLabel: "R$ 600",
-      priceDetail: "",
+      price: 1400,
+      priceLabel: "R$ 1.400",
+      priceDetail: "por pessoa, com tudo incluso",
       priceConsult: false,
+      priceAlt: 600,
+      priceAltLabel: "R$ 600",
+      priceAltDetail: "por pessoa, com o seu carro e a sua hospedagem",
       bases: "Base em Ibicoara",
       group: "1 noite",
       cover: "assets/img/buracao-canion.webp",
@@ -493,10 +583,10 @@
       bucket: "4-5",
       levels: ["leve", "moderado", "avancado"],
       levelText: "Leve",
-      price: null,
-      priceLabel: "Consultar",
-      priceDetail: "no WhatsApp",
-      priceConsult: true,
+      price: 3800,
+      priceLabel: "R$ 3.800",
+      priceDetail: "por pessoa",
+      priceConsult: false,
       bases: "Lençóis · Mucugê",
       group: "Sem trilhas longas",
       cover: "assets/img/pratinha-lagoa.webp",
@@ -526,7 +616,6 @@
       includes: [
         "Café da manhã todos os dias",
         "Hospedagem nas cidades-base",
-        "Almoço nos dias de passeio",
         "Lanche na trilha",
         "Guia nativo durante todo o roteiro",
         "Transporte entre cidades e passeios",
@@ -553,10 +642,10 @@
       bucket: "4-5",
       levels: ["leve", "moderado", "avancado"],
       levelText: "Leve a avançado",
-      price: null,
-      priceLabel: "A confirmar",
-      priceDetail: "no WhatsApp",
-      priceConsult: true,
+      price: 3800,
+      priceLabel: "R$ 3.800",
+      priceDetail: "por pessoa",
+      priceConsult: false,
       bases: "Base em Lençóis",
       group: "Sem trocar de pousada",
       cover: "assets/img/pai-inacio-capa.webp",
@@ -574,12 +663,14 @@
         ["assets/img/pai-inacio-capa.webp", "Morro do Pai Inácio visto de baixo, com o céu azul", "Morro do Pai Inácio"],
         ["assets/img/mosquito-capa.webp", "Cachoeira do Mosquito entre os paredões rochosos", "Cachoeira do Mosquito"],
         ["assets/img/poco-azul-flutuacao.webp", "Flutuação nas águas cristalinas do Poço Azul", "Poço Azul"],
-        ["assets/img/poco-encantado-capa.webp", "Poço Encantado com o feixe de luz sobre as águas azuis", "Poço Encantado"]
+        ["assets/img/poco-encantado-capa.webp", "Poço Encantado com o feixe de luz sobre as águas azuis", "Poço Encantado"],
+        ["assets/img/cachoeira-fumaca.webp", "Cachoeira da Fumaça vista de cima, com a queda de água dourada entre a névoa", "Cachoeira da Fumaça"],
+        ["assets/img/cachoeira-fumaca-cliente.webp", "Cliente no mirante olhando a Cachoeira da Fumaça, com arco-íris na névoa", "Cachoeira da Fumaça"]
       ],
       daysPlan: [
         ["Dia 1", "Pratinha e Morro do Pai Inácio", "Na Gruta da Pratinha, águas cristalinas de tonalidade azulada para banho e contemplação, com possibilidade de atividades opcionais no atrativo. Depois, o Morro do Pai Inácio: caminhada curta até o topo, vista panorâmica e pôr do sol, se as condições permitirem.", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha"],
         ["Dia 2", "Cachoeira do Mosquito e Poço do Diabo", "A Cachoeira do Mosquito é uma queda cercada por paredões rochosos, com piscinas naturais para banho. Na sequência, o Poço do Diabo, na região do Rio Mucugezinho, procurado para banho e contemplação. Retorno para Lençóis.", "assets/img/mosquito-capa.webp", "Cachoeira do Mosquito"],
-        ["Dia 3", "Cachoeira da Fumaça, pelo Vale do Capão", "Saída em direção ao Vale do Capão, onde começa a trilha até o mirante da Cachoeira da Fumaça, uma das maiores do Brasil, com aprox. 340 m de altura. São 12 km no total (6 km de ida e 6 km de volta), dificuldade moderada a difícil, com subida inicial íngreme e caminhada pelos Gerais, até a vista da queda e dos paredões no alto. Retorno para Lençóis.", "assets/img/pai-inacio-vista.webp", "Vista dos gerais da Chapada Diamantina"],
+        ["Dia 3", "Cachoeira da Fumaça, pelo Vale do Capão", "Saída em direção ao Vale do Capão, onde começa a trilha até o mirante da Cachoeira da Fumaça, uma das maiores do Brasil, com aprox. 340 m de altura. São 12 km no total (6 km de ida e 6 km de volta), dificuldade moderada a difícil, com subida inicial íngreme e caminhada pelos Gerais, até a vista da queda e dos paredões no alto. Retorno para Lençóis.", "assets/img/cachoeira-fumaca.webp", "Cachoeira da Fumaça"],
         ["Dia 4", "Poço Azul e Poço Encantado", "No último dia, o Poço Azul, com flutuação em águas cristalinas, e o Poço Encantado, um lago subterrâneo de transparência impressionante e fenômeno de iluminação natural. Lá a visita é contemplativa, sem banho. Retorno para Lençóis.", "assets/img/poco-azul-flutuacao.webp", "Flutuação no Poço Azul"]
       ],
       summary: {
@@ -621,10 +712,10 @@
       bucket: "4-5",
       levels: ["leve", "moderado", "avancado"],
       levelText: "Todos os ritmos",
-      price: null,
-      priceLabel: "A confirmar",
-      priceDetail: "no WhatsApp",
-      priceConsult: true,
+      price: 3800,
+      priceLabel: "R$ 3.800",
+      priceDetail: "por pessoa",
+      priceConsult: false,
       bases: "Hospedagem em Mucugê",
       group: "Atendimento personalizado",
       cover: "assets/img/uvva-interior.webp",
@@ -647,13 +738,14 @@
         ["assets/img/buracao-por-cima-2.webp", "Casal de visitantes na Cachoeira das Orquídeas", "Cachoeira das Orquídeas"],
         ["assets/img/buracao-rapel.webp", "Cliente fazendo rapel ao lado da queda da Cachoeira do Buracão", "Rapel no Buracão"],
         ["assets/img/buracao-familia.webp", "Família de visitantes na Cachoeira do Recanto Verde, no caminho para o Buracão", "Recanto Verde"],
-        ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"]
+        ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"],
+        ["assets/img/projeto-sempre-viva.webp", "Projeto Sempre-Viva: poço de águas avermelhadas entre as pedras, com clientes no banho", "Projeto Sempre-Viva"]
       ],
       daysPlan: [
         ["Dia 1", "Mucugê, Poço Azul e Poço Encantado", "O primeiro dia é para conhecer a cidade de Mucugê, nossa base no roteiro, e os dois poços mais famosos da Chapada: o Poço Azul, de águas cristalinas, e o Poço Encantado, uma das maiores belezas naturais da região.", "assets/img/poco-azul-grupo.webp", "Grupo de visitantes no Poço Azul"],
         ["Dia 2", "Vinícola UVVA", "Visita à Vinícola UVVA, um empreendimento de alto padrão em meio às paisagens da Chapada. O tour apresenta a produção de vinhos da casa, em uma experiência de enoturismo com possibilidade de degustação.", "assets/img/uvva-interior.webp", "Salão da Vinícola UVVA"],
         ["Dia 3", "Cachoeira do Buracão", "Dia de aventura no Buracão: trilha em meio à natureza, travessia pelo cânion e banho na grande queda, com todo o acompanhamento da equipe.", "assets/img/buracao-canion.webp", "Cachoeira do Buracão vista de dentro do cânion"],
-        ["Dia 4", "Projeto Sempre-Viva, em Mucugê", "Para fechar, o Projeto Sempre-Viva, em Mucugê: trilha leve de aprox. 1 km para conhecer a história e a beleza da Sempre-Viva, a planta símbolo da região. Um momento para relaxar e se refrescar nas águas.", "assets/img/mucuge-1.webp", "Praça de Mucugê"]
+        ["Dia 4", "Projeto Sempre-Viva, em Mucugê", "Para fechar, o Projeto Sempre-Viva, em Mucugê: trilha leve de aprox. 1 km para conhecer a história e a beleza da Sempre-Viva, a planta símbolo da região. Um momento para relaxar e se refrescar nas águas.", "assets/img/projeto-sempre-viva.webp", "Projeto Sempre-Viva"]
       ],
       summary: null,
       includes: [

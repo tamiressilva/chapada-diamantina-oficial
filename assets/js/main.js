@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chapada Diamantina Oficial — interações
+   Chapada Diamantina Oficial - interações
    Vanilla JS, sem dependências. Carrosséis, filtro, modal de passeio,
    lightbox, avaliações expansíveis, menu mobile e foco acessível.
    ========================================================================== */
@@ -316,6 +316,12 @@
             "<strong>" + esc(route.priceLabel) + "</strong>" +
             (route.priceDetail ? "<span>" + esc(route.priceDetail) + "</span>" : "") +
           "</div>" +
+          (route.priceAlt
+            ? '<div class="route-card__price route-card__price--alt">' +
+                "<strong>" + esc(route.priceAltLabel) + "</strong>" +
+                (route.priceAltDetail ? "<span>" + esc(route.priceAltDetail) + "</span>" : "") +
+              "</div>"
+            : "") +
           (includes.length
             ? '<div class="includes-mini"><h4>' + esc(includesTitle) + "</h4><ul>" + includeItems + "</ul></div>"
             : "") +

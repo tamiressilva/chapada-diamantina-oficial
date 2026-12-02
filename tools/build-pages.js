@@ -91,7 +91,7 @@ function header(root, active) {
     '  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>\n\n' +
     '  <header class="site-header" data-header>\n' +
     '    <div class="header-in">\n' +
-    '      <a class="brand" href="' + root + 'index.html" aria-label="Chapada Diamantina Oficial — início">\n' +
+    '      <a class="brand" href="' + root + 'index.html" aria-label="Chapada Diamantina Oficial - início">\n' +
     '        <img src="' + root + 'assets/img/logo-perfil.jpg" alt="" width="150" height="150">\n' +
     '        <span class="brand__text">\n' +
     '          <span class="brand__name">Chapada Diamantina Oficial</span>\n' +
@@ -216,7 +216,7 @@ function goodToKnowIcon(type) {
 /* ---------- roteiro page ---------- */
 function routePage(route) {
   var canonical = BASE + "/" + route.file;
-  var images = route.images.slice(0, 12);
+  var images = route.images;
   var ogImage = absSrc(images[0][0]);
   var product = {
     "@context": "https://schema.org",
@@ -281,8 +281,19 @@ function routePage(route) {
         '<div class="day-list">' +
           route.daysPlan.map(function (day, i) {
             var body = "";
-            if (day[2]) body += "<p>" + esc(day[2]) + "</p>";
-            if (day[3]) body += '<img src="../' + esc(day[3]) + '" alt="' + esc((day[4] || "Paisagem da Chapada Diamantina") + " — " + day[1]) + '" width="1200" height="675" loading="lazy" decoding="async">';
+            if (Array.isArray(day[2])) {
+              body = day[2].map(function (block) {
+                if (Array.isArray(block)) {
+                  return '<ul class="day-item__list">' + block.map(function (li) {
+                    return "<li>" + esc(li) + "</li>";
+                  }).join("") + "</ul>";
+                }
+                return "<p>" + esc(block) + "</p>";
+              }).join("");
+            } else if (day[2]) {
+              body = "<p>" + esc(day[2]) + "</p>";
+            }
+            if (day[3]) body += '<img src="../' + esc(day[3]) + '" alt="' + esc((day[4] || "Paisagem da Chapada Diamantina") + " - " + day[1]) + '" width="1200" height="675" loading="lazy" decoding="async">';
             if (!body) body = "<p>Dia livre para aproveitar a região no seu ritmo, com orientação da equipe.</p>";
             return (
               '<details class="day-item"' + (i === 0 ? " open" : "") + ">" +
@@ -355,6 +366,45 @@ function routePage(route) {
     know += "</section>";
   }
 
+  var faq = "";
+  if (route.faq && route.faq.items && route.faq.items.length) {
+    var faqItems = route.faq.items.map(function (item) {
+      var answer = "";
+      (item.paras || []).forEach(function (paragraph) {
+        if (typeof paragraph === "string") {
+          answer += "<p>" + esc(paragraph) + "</p>";
+        } else {
+          answer += "<p><strong>" + esc(paragraph.strong) + "</strong>" + esc(paragraph.text) + "</p>";
+        }
+      });
+      if (item.list && item.list.length) {
+        answer += "<ul>" + item.list.map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") + "</ul>";
+      }
+      if (item.after) answer += "<p>" + esc(item.after) + "</p>";
+      return (
+        "<details>" +
+          "<summary>" + esc(item.q) + "</summary>" +
+          '<div class="faq__answer">' + answer + "</div>" +
+        "</details>"
+      );
+    }).join("");
+    var faqClosing = "";
+    if (route.faq.closing) {
+      faqClosing =
+        '<div class="faq-closing">' +
+          "<h3>" + esc(route.faq.closing.title) + "</h3>" +
+          route.faq.closing.paras.map(function (paragraph) { return "<p>" + esc(paragraph) + "</p>"; }).join("") +
+        "</div>";
+    }
+    faq =
+      '<section class="route-faq" id="duvidas" aria-labelledby="duvidas-titulo">' +
+        '<h2 id="duvidas-titulo">' + esc(route.faq.title) + "</h2>" +
+        '<p class="route-faq__intro">' + esc(route.faq.intro) + "</p>" +
+        '<div class="faq">' + faqItems + "</div>" +
+        faqClosing +
+      "</section>";
+  }
+
   var related = ROTEIROS.filter(function (item) { return item.slug !== route.slug; })
     .sort(function (a, b) {
       var aScore = a.bucket === route.bucket ? 0 : 1;
@@ -377,6 +427,7 @@ function routePage(route) {
       '<div class="booking">' +
         '<p class="booking__eyebrow">Investimento</p>' +
         '<p class="booking__price"><strong>' + esc(route.priceLabel) + "</strong>" + (priceDetail ? "<span>" + esc(priceDetail) + "</span>" : "") + "</p>" +
+        (route.priceAlt ? '<p class="booking__price booking__price--alt"><strong>' + esc(route.priceAltLabel) + "</strong>" + (route.priceAltDetail ? "<span>" + esc(route.priceAltDetail) + "</span>" : "") + "</p>" : "") +
         "<p>" + esc(route.priceNote) + "</p>" +
         '<a class="btn btn--accent btn--block" href="' + esc(waLink(route.waText)) + '" target="_blank" rel="noopener">' + I.wa + " Quero esse roteiro</a>" +
         '<p class="booking__note">Parcelamos em até 6x no cartão</p>' +
@@ -426,6 +477,7 @@ function routePage(route) {
     (includes ? "        " + includes + "\n" : "") +
     (extras ? "        " + extras + "\n" : "") +
     (know ? "        " + know + "\n" : "") +
+    (faq ? "        " + faq + "\n" : "") +
     '        <section aria-labelledby="cta-roteiro-titulo">\n' +
     '          <div class="route-cta">\n' +
     '            <div><h2 id="cta-roteiro-titulo">Quer viver esse roteiro?</h2><p>Chama o Wendell no WhatsApp, conta a sua data e ele confirma disponibilidade, valores e o que está incluso.</p></div>\n' +

@@ -1,4 +1,4 @@
-# Chapada Diamantina Oficial — site
+# Chapada Diamantina Oficial - site
 
 Site institucional da **Chapada Diamantina Oficial** (@chapada_diamantina_oficial), do guia **Wendell Junior**.
 Desenvolvido pela **TS Digital** (Seabra/BA).

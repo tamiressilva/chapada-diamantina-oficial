@@ -44,6 +44,15 @@
     if (!text) return "";
     return '<span class="tag-ritmo ' + esc(ritmoClass(route)) + '">' + ICON.hiker + esc(text) + "</span>";
   }
+  function shortLevel(route) {
+    var single = /^(Leve|Moderado|Avançado|Difícil)$/i;
+    var chip = route && route.levelChip ? route.levelChip.trim() : "";
+    if (single.test(chip)) return chip;
+    var text = route && route.levelText ? route.levelText.trim() : "";
+    if (single.test(text)) return text;
+    var map = { leve: "Leve", moderado: "Moderado", avancado: "Avançado" };
+    return map[route && route.levels && route.levels[0]] || text;
+  }
 
   var ICON = {
     arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -373,7 +382,7 @@
           '<span class="route-card__badge">' + esc(route.daysLabel) + "</span>" +
         "</div>" +
         '<div class="route-card__body">' +
-          '<p class="route-card__meta"><span>' + esc(route.duration) + '</span><span class="dot" aria-hidden="true"></span>' + ritmoTag(route, route.levelChip || route.levelText) + "</p>" +
+          '<p class="route-card__meta"><span>' + esc(route.duration) + '</span><span class="dot" aria-hidden="true"></span>' + ritmoTag(route, shortLevel(route)) + "</p>" +
           "<h3><a href=\"" + esc(pad(route.file)) + "\">" + esc(route.title) + "</a></h3>" +
           '<ul class="chips" aria-label="Destaques do roteiro">' + chips + "</ul>" +
           '<div class="route-card__prices' + (route.priceConsult ? " route-card__prices--consult" : "") + '">' +

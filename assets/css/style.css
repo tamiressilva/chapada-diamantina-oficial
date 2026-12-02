@@ -754,6 +754,18 @@ button:disabled { cursor: default; opacity: 0.4; }
 }
 .carousel--light .carousel__dot::before { background: var(--line-strong); box-shadow: none; }
 .carousel--light .carousel__dot[aria-current="true"]::before { background: var(--teal-700); }
+.carousel__zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.carousel__zoom img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.carousel__zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .carousel__caption {
   position: absolute;
   left: 0.75rem;
@@ -823,7 +835,7 @@ button:disabled { cursor: default; opacity: 0.4; }
   text-transform: uppercase;
 }
 .route-card__meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
-.route-card__meta .tag-ritmo { font-weight: 600; letter-spacing: 0.02em; }
+.route-card__meta .tag-ritmo { font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
 .tag-ritmo { display: inline-flex; align-items: center; gap: 0.35rem; }
 .tag-ritmo .ritmo-ico { flex: none; }
 .ritmo-leve { color: #2e7d32; }
@@ -1450,6 +1462,21 @@ button:disabled { cursor: default; opacity: 0.4; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.booking__prices {
+  display: grid;
+  gap: 0.2rem;
+  margin: var(--s2) 0 var(--s1);
+}
+.booking__prices .booking__price { margin: 0; }
+.booking__price-or {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
 .booking__price {
   display: flex;
   flex-wrap: wrap;
@@ -1517,6 +1544,39 @@ button:disabled { cursor: default; opacity: 0.4; }
   margin-bottom: var(--s3);
   border-radius: var(--r-md);
   object-fit: cover;
+}
+.day-item__zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: var(--s3);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--sand-050);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.day-item__body .day-item__zoom img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.day-item__zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.day-item__caption {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 1;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--r-pill);
+  background: rgba(8, 37, 29, 0.6);
+  color: #fff;
+  font-size: var(--fs-2xs);
+  backdrop-filter: blur(4px);
 }
 .day-item__body p { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.7; }
 
@@ -2068,15 +2128,7 @@ button:disabled { cursor: default; opacity: 0.4; }
 .faq-closing p { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.6; }
 .faq-closing p + p { margin-top: var(--s2); }
 
-/* ---------- 33. Preço alternativo (Rotas das Cachoeiras) ---------- */
-.route-card__price--alt {
-  margin-top: 0.35rem;
-  padding-top: 0;
-  border-top: 0;
-}
-.route-card__price--alt strong { color: var(--ink); font-size: 1.1rem; }
-.booking__price--alt { margin-top: 0; }
-.booking__price--alt strong { color: var(--ink); font-size: 1.35rem; }
+/* ---------- 33. Duas modalidades de preço (Rotas das Cachoeiras) ---------- */
 
 /* ---------- 34. Lista dentro do dia a dia e grade de três fotos ---------- */
 .day-item__body ul {

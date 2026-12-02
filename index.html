@@ -150,11 +150,6 @@
             <p class="eyebrow">Quem guia você</p>
             <h2 id="quem-titulo">Quem é Wendell</h2>
             <p><strong>Wendell Junior, 30 anos, nativo da Chapada Diamantina.</strong> Filho de produtores de café e morango, cresceu cercado por serras e cachoeiras. Hoje trabalha com o que mais gosta: mostrar a Chapada para quem chega.</p>
-            <div class="seals" aria-label="Formação e experiência">
-              <span class="seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5-2.5 8-6.8 8-12V5l-8-3-8 3v5c0 5.2 3 9.5 8 12Z"/><path d="m9 11.5 2 2 4-4.5"/></svg> Guia nativo</span>
-              <span class="seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-11 5 3 8 7 8 11a7 7 0 0 1-7 7Z"/><path d="M12 22v-8"/></svg> Biólogo</span>
-              <span class="seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg> Bombeiro civil · socorrista</span>
-            </div>
             <a class="btn btn--ghost" href="quem-e-wendell.html">Conhecer minha história
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -231,6 +226,7 @@
               <label for="filter-days">Duração</label>
               <select class="select" id="filter-days" data-filter-days>
                 <option value="">Todos os roteiros</option>
+                <option value="1">1 dia</option>
                 <option value="2-3">2 a 3 dias</option>
                 <option value="4-5">4 a 5 dias</option>
                 <option value="8">8 dias</option>
@@ -422,7 +418,7 @@
           </div>
         </div>
 
-        <div class="carousel reviews-carousel carousel--light reveal" data-carousel role="group" aria-label="Avaliações de clientes no Google" aria-roledescription="carrossel">
+        <div class="carousel reviews-carousel carousel--light reveal" data-carousel data-carousel-auto role="group" aria-label="Avaliações de clientes no Google" aria-roledescription="carrossel">
           <div class="carousel__track">
             <div class="carousel__slide">
               <article class="review">

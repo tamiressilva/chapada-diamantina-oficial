@@ -47,8 +47,21 @@ var I = {
   car: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
   card: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
   trail: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3Z"/></svg>',
-  house: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>'
+  house: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>',
+  hiker: '<svg class="ritmo-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.4" cy="4" r="1.9"/><rect x="6.2" y="7" width="3.8" height="7.4" rx="1.8"/><path d="M12.5 6.5 11.1 11.6"/><path d="M12.3 8.3 16.7 11.2"/><path d="M17.1 9.3 18.1 20.3"/><path d="M11.1 11.6 13.9 14.9 14.7 19.9"/><path d="M11.1 11.6 8.5 14.8 6.7 19.5"/></svg>'
 };
+
+function ritmoClass(route) {
+  var level = route && route.levels && route.levels[0] ? route.levels[0] : "moderado";
+  return "ritmo-" + level;
+}
+function ritmoTag(route, text) {
+  if (!text) return "";
+  return '<span class="tag-ritmo ' + esc(ritmoClass(route)) + '">' + I.hiker + esc(text) + "</span>";
+}
+function isRitmoLabel(label) {
+  return label === "Ritmo" || label === "Dificuldade";
+}
 
 /* ---------- shared chrome ---------- */
 function head(opts) {
@@ -163,6 +176,18 @@ function footer(root) {
     '  <a class="wa-float" href="https://wa.me/5577981284257?text=Ol%C3%A1%2C%20Wendell!%20Vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20os%20roteiros." target="_blank" rel="noopener" aria-label="Falar com o Wendell no WhatsApp">\n' +
     '    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>\n' +
     "  </a>\n\n" +
+    '  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">\n' +
+    '    <span class="lightbox__count" data-lightbox-count></span>\n' +
+    '    <button class="lightbox__close" type="button" data-overlay-close aria-label="Fechar foto">\n' +
+    '      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>\n' +
+    "    </button>\n" +
+    '    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Foto anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>\n' +
+    '    <figure class="lightbox__figure">\n' +
+    '      <img data-lightbox-img alt="" width="1200" height="900" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">\n' +
+    '      <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>\n' +
+    "    </figure>\n" +
+    '    <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Próxima foto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>\n' +
+    "  </div>\n\n" +
     '  <script src="' + root + 'assets/js/roteiros-data.js" defer></script>\n' +
     '  <script src="' + root + 'assets/js/main.js" defer></script>\n' +
     "</body>\n" +
@@ -170,12 +195,23 @@ function footer(root) {
   );
 }
 
-function carousel(images, label, extraClass) {
+function carousel(images, label, extraClass, opts) {
+  opts = opts || {};
+  var gallery = opts.gallery || "route";
   var slides = images.map(function (image, i) {
+    var img =
+      '<img src="../' + esc(image[0]) + '" alt="' + esc(image[1]) + '" width="1200" height="900" ' +
+      (i ? 'loading="lazy" ' : 'fetchpriority="high" ') + 'decoding="async">';
+    if (!opts.lightbox) {
+      return '<div class="carousel__slide">' + img + "</div>";
+    }
+    var caption = image[2] || "";
     return (
       '<div class="carousel__slide">' +
-        '<img src="../' + esc(image[0]) + '" alt="' + esc(image[1]) + '" width="1200" height="900" ' +
-        (i ? 'loading="lazy" ' : 'fetchpriority="high" ') + 'decoding="async">' +
+        '<button class="carousel__zoom" type="button" data-lightbox-item data-gallery="' + esc(gallery) + '" data-full="../' + esc(image[0]) + '" data-caption="' + esc(caption) + '" aria-label="Ampliar foto' + (caption ? ": " + esc(caption) : "") + '">' +
+          img +
+          (caption ? '<span class="carousel__caption">' + esc(caption) + "</span>" : "") +
+        "</button>" +
       "</div>"
     );
   }).join("");
@@ -255,7 +291,7 @@ function routePage(route) {
 
   var chips = (route.chips || []).map(function (chip) { return '<li class="chip">' + esc(chip) + "</li>"; }).join("");
   var facts = (route.facts || []).map(function (fact) {
-    return "<div><dt>" + esc(fact[0]) + "</dt><dd>" + esc(fact[1]) + "</dd></div>";
+    return "<div><dt>" + esc(fact[0]) + "</dt><dd>" + (isRitmoLabel(fact[0]) ? ritmoTag(route, fact[1]) : esc(fact[1])) + "</dd></div>";
   }).join("");
 
   var summary = "";
@@ -264,7 +300,7 @@ function routePage(route) {
       '<section class="summary-band" aria-labelledby="resumo-titulo">' +
         '<h2 id="resumo-titulo">' + esc(route.summary.title) + "</h2>" +
         "<ul>" + route.summary.items.map(function (item) {
-          return "<li><strong>" + esc(item[0]) + "</strong><span>" + esc(item[1]) + "</span></li>";
+          return "<li><strong>" + esc(item[0]) + "</strong>" + (isRitmoLabel(item[0]) ? ritmoTag(route, item[1]) : "<span>" + esc(item[1]) + "</span>") + "</li>";
         }).join("") + "</ul>" +
         (route.summary.note
           ? '<div class="route-note">' + I.info + "<p>" + esc(route.summary.note) + "</p></div>"
@@ -293,7 +329,14 @@ function routePage(route) {
             } else if (day[2]) {
               body = "<p>" + esc(day[2]) + "</p>";
             }
-            if (day[3]) body += '<img src="../' + esc(day[3]) + '" alt="' + esc((day[4] || "Paisagem da Chapada Diamantina") + " - " + day[1]) + '" width="1200" height="675" loading="lazy" decoding="async">';
+            if (day[3]) {
+              var dayCaption = day[4] || "";
+              body +=
+                '<button class="day-item__zoom" type="button" data-lightbox-item data-gallery="' + esc(route.slug) + '" data-full="../' + esc(day[3]) + '" data-caption="' + esc(dayCaption) + '" aria-label="Ampliar foto' + (dayCaption ? ": " + esc(dayCaption) : "") + '">' +
+                  '<img src="../' + esc(day[3]) + '" alt="' + esc((dayCaption || "Paisagem da Chapada Diamantina") + " - " + day[1]) + '" width="1200" height="675" loading="lazy" decoding="async">' +
+                  (dayCaption ? '<span class="day-item__caption">' + esc(dayCaption) + "</span>" : "") +
+                "</button>";
+            }
             if (!body) body = "<p>Dia livre para aproveitar a região no seu ritmo, com orientação da equipe.</p>";
             return (
               '<details class="day-item"' + (i === 0 ? " open" : "") + ">" +
@@ -421,13 +464,15 @@ function routePage(route) {
     );
   }).join("");
 
-  var priceDetail = route.priceDetail || (route.price != null ? "valor do roteiro" : "no WhatsApp");
+  var priceDetail = route.priceDetail != null ? route.priceDetail : (route.price != null ? "valor do roteiro" : "no WhatsApp");
   var booking =
     '<aside class="route-aside" aria-label="Reservar este roteiro">' +
       '<div class="booking">' +
         '<p class="booking__eyebrow">Investimento</p>' +
-        '<p class="booking__price"><strong>' + esc(route.priceLabel) + "</strong>" + (priceDetail ? "<span>" + esc(priceDetail) + "</span>" : "") + "</p>" +
-        (route.priceAlt ? '<p class="booking__price booking__price--alt"><strong>' + esc(route.priceAltLabel) + "</strong>" + (route.priceAltDetail ? "<span>" + esc(route.priceAltDetail) + "</span>" : "") + "</p>" : "") +
+        '<div class="booking__prices">' +
+          '<p class="booking__price"><strong>' + esc(route.priceLabel) + "</strong>" + (priceDetail ? "<span>" + esc(priceDetail) + "</span>" : "") + "</p>" +
+          (route.priceAlt ? '<p class="booking__price-or">ou</p><p class="booking__price"><strong>' + esc(route.priceAltLabel) + "</strong>" + (route.priceAltDetail ? "<span>" + esc(route.priceAltDetail) + "</span>" : "") + "</p>" : "") +
+        "</div>" +
         "<p>" + esc(route.priceNote) + "</p>" +
         '<a class="btn btn--accent btn--block" href="' + esc(waLink(route.waText)) + '" target="_blank" rel="noopener">' + I.wa + " Quero esse roteiro</a>" +
         '<p class="booking__note">Parcelamos em até 6x no cartão</p>' +
@@ -466,7 +511,7 @@ function routePage(route) {
     '              <a class="btn btn--light" href="#dia-a-dia">Ver o dia a dia</a>\n' +
     "            </div>\n" +
     "          </div>\n" +
-    "          <div>" + carousel(images, "Fotos do roteiro " + route.title, "route-media") + "</div>\n" +
+    "          <div>" + carousel(images, "Fotos do roteiro " + route.title, "route-media", { lightbox: true, gallery: route.slug }) + "</div>\n" +
     "        </div>\n" +
     "      </div>\n" +
     "    </div>\n\n" +

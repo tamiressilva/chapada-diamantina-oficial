@@ -107,7 +107,7 @@
       levelText: "Moderado",
       price: 6500,
       priceLabel: "R$ 6.500",
-      priceDetail: "",
+      priceDetail: "por pessoa",
       priceConsult: false,
       bases: "Lençóis · Mucugê · Ibicoara",
       group: "Grupo pequeno",

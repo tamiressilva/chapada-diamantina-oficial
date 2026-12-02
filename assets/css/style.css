@@ -823,6 +823,12 @@ button:disabled { cursor: default; opacity: 0.4; }
   text-transform: uppercase;
 }
 .route-card__meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+.route-card__meta .tag-ritmo { font-weight: 600; letter-spacing: 0.02em; }
+.tag-ritmo { display: inline-flex; align-items: center; gap: 0.35rem; }
+.tag-ritmo .ritmo-ico { flex: none; }
+.ritmo-leve { color: #2e7d32; }
+.ritmo-moderado { color: #a85a24; }
+.ritmo-avancado { color: #7a2e2e; }
 .route-card h3 {
   font-size: var(--fs-xl);
   line-height: 1.12;
@@ -844,14 +850,18 @@ button:disabled { cursor: default; opacity: 0.4; }
 }
 .chip--sand { background: var(--sand-050); color: var(--ink-soft); }
 
+.route-card__prices {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
 .route-card__price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem;
-  margin-top: var(--s3);
-  padding-top: var(--s3);
-  border-top: 1px solid var(--line);
 }
 .route-card__price strong {
   color: var(--accent);
@@ -862,7 +872,16 @@ button:disabled { cursor: default; opacity: 0.4; }
   letter-spacing: -0.02em;
 }
 .route-card__price span { color: var(--muted); font-size: var(--fs-2xs); }
-.route-card__price--consult strong { font-family: var(--font-body); font-size: 1rem; font-weight: 700; }
+.route-card__price-or {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.route-card__prices--consult .route-card__price strong { font-family: var(--font-body); font-size: 1rem; font-weight: 700; }
 
 .includes-mini {
   margin-top: var(--s3);
@@ -1081,7 +1100,7 @@ button:disabled { cursor: default; opacity: 0.4; }
   padding: 1rem 0;
   color: var(--ink);
   font-size: var(--fs-md);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
   list-style: none;
@@ -1977,6 +1996,7 @@ button:disabled { cursor: default; opacity: 0.4; }
 
 @media (max-width: 29.99rem) {
   .header-cta { display: none; }
+  .nav-toggle { margin-left: auto; }
 }
 
 @media (max-width: 39.99rem) {
@@ -2011,12 +2031,16 @@ button:disabled { cursor: default; opacity: 0.4; }
   line-height: 1.2;
 }
 .famoso__body p { margin-top: var(--s2); color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.6; }
-.famoso__body .btn { margin-top: var(--s3); }
+.famoso__body .btn,
+.famoso__body .link-arrow { margin-top: var(--s3); }
+.famoso__instagram svg { transition: none; }
+.famoso__instagram:hover svg { transform: none; }
 
 @media (min-width: 56rem) {
   .famosos { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
   .famoso__body { display: flex; flex-direction: column; flex: 1; }
-  .famoso__body .btn { margin-top: auto; align-self: flex-start; }
+  .famoso__body .btn,
+  .famoso__body .link-arrow { margin-top: auto; align-self: flex-start; }
 }
 
 /* ---------- 32. Dúvidas frequentes das páginas de roteiro ---------- */

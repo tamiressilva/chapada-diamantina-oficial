@@ -36,6 +36,14 @@
   function money(value) {
     return value == null ? "" : String(value);
   }
+  function ritmoClass(route) {
+    var level = route && route.levels && route.levels[0] ? route.levels[0] : "moderado";
+    return "ritmo-" + level;
+  }
+  function ritmoTag(route, text) {
+    if (!text) return "";
+    return '<span class="tag-ritmo ' + esc(ritmoClass(route)) + '">' + ICON.hiker + esc(text) + "</span>";
+  }
 
   var ICON = {
     arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -43,6 +51,7 @@
     chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
     close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    hiker: '<svg class="ritmo-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.4" cy="4" r="1.9"/><rect x="6.2" y="7" width="3.8" height="7.4" rx="1.8"/><path d="M12.5 6.5 11.1 11.6"/><path d="M12.3 8.3 16.7 11.2"/><path d="M17.1 9.3 18.1 20.3"/><path d="M11.1 11.6 13.9 14.9 14.7 19.9"/><path d="M11.1 11.6 8.5 14.8 6.7 19.5"/></svg>',
     whatsapp: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>'
   };
 
@@ -270,6 +279,61 @@
 
     if (prev) prev.addEventListener("click", function () { goTo(index - 1); });
     if (next) next.addEventListener("click", function () { goTo(index + 1); });
+
+    var auto = carousel.hasAttribute("data-carousel-auto") && !REDUCE;
+    var autoTimer = 0;
+    var autoPaused = false;
+    var autoResume = 0;
+
+    function stopAuto() {
+      if (autoTimer) {
+        window.clearInterval(autoTimer);
+        autoTimer = 0;
+      }
+    }
+    function startAuto() {
+      if (!auto || autoPaused || document.hidden || document.body.classList.contains("is-locked")) return;
+      stopAuto();
+      autoTimer = window.setInterval(function () {
+        goTo(index >= slides.length - 1 ? 0 : index + 1);
+      }, 6500);
+    }
+    function pauseAuto() {
+      autoPaused = true;
+      stopAuto();
+    }
+    function resumeAuto() {
+      autoPaused = false;
+      startAuto();
+    }
+    function scheduleResume() {
+      if (autoResume) window.clearTimeout(autoResume);
+      autoResume = window.setTimeout(function () {
+        autoResume = 0;
+        resumeAuto();
+      }, 9000);
+    }
+
+    if (auto) {
+      startAuto();
+      carousel.addEventListener("mouseenter", pauseAuto);
+      carousel.addEventListener("mouseleave", resumeAuto);
+      carousel.addEventListener("focusin", pauseAuto);
+      carousel.addEventListener("focusout", function (event) {
+        if (!carousel.contains(event.relatedTarget)) resumeAuto();
+      });
+      carousel.addEventListener("click", scheduleResume);
+      track.addEventListener("pointerdown", pauseAuto);
+      track.addEventListener("pointerup", scheduleResume);
+      track.addEventListener("pointercancel", scheduleResume);
+      track.addEventListener("touchstart", pauseAuto, { passive: true });
+      track.addEventListener("touchend", scheduleResume);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) pauseAuto();
+        else resumeAuto();
+      });
+    }
+
     track.addEventListener("scroll", requestSync, { passive: true });
     track.addEventListener("keydown", function (event) {
       if (event.key === "ArrowLeft") {
@@ -309,19 +373,22 @@
           '<span class="route-card__badge">' + esc(route.daysLabel) + "</span>" +
         "</div>" +
         '<div class="route-card__body">' +
-          '<p class="route-card__meta"><span>' + esc(route.duration) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(route.levelChip || route.levelText) + "</span></p>" +
+          '<p class="route-card__meta"><span>' + esc(route.duration) + '</span><span class="dot" aria-hidden="true"></span>' + ritmoTag(route, route.levelChip || route.levelText) + "</p>" +
           "<h3><a href=\"" + esc(pad(route.file)) + "\">" + esc(route.title) + "</a></h3>" +
           '<ul class="chips" aria-label="Destaques do roteiro">' + chips + "</ul>" +
-          '<div class="route-card__price' + (route.priceConsult ? " route-card__price--consult" : "") + '">' +
-            "<strong>" + esc(route.priceLabel) + "</strong>" +
-            (route.priceDetail ? "<span>" + esc(route.priceDetail) + "</span>" : "") +
+          '<div class="route-card__prices' + (route.priceConsult ? " route-card__prices--consult" : "") + '">' +
+            '<div class="route-card__price">' +
+              "<strong>" + esc(route.priceLabel) + "</strong>" +
+              (route.priceDetail ? "<span>" + esc(route.priceDetail) + "</span>" : "") +
+            "</div>" +
+            (route.priceAlt
+              ? '<p class="route-card__price-or">ou</p>' +
+                '<div class="route-card__price">' +
+                  "<strong>" + esc(route.priceAltLabel) + "</strong>" +
+                  (route.priceAltDetail ? "<span>" + esc(route.priceAltDetail) + "</span>" : "") +
+                "</div>"
+              : "") +
           "</div>" +
-          (route.priceAlt
-            ? '<div class="route-card__price route-card__price--alt">' +
-                "<strong>" + esc(route.priceAltLabel) + "</strong>" +
-                (route.priceAltDetail ? "<span>" + esc(route.priceAltDetail) + "</span>" : "") +
-              "</div>"
-            : "") +
           (includes.length
             ? '<div class="includes-mini"><h4>' + esc(includesTitle) + "</h4><ul>" + includeItems + "</ul></div>"
             : "") +
@@ -331,12 +398,33 @@
     );
   }
 
+  function dayTripCard(trip) {
+    var href = esc(pad("roteiros/passeios-1-dia.html")) + "#" + esc(trip.slug);
+    return (
+      '<article class="route-card route-card--day reveal" data-days="1" data-only-days="1" data-levels="" hidden>' +
+        '<div class="route-card__media">' +
+          carouselMarkup((trip.fotos || []).slice(0, 6), "Fotos do passeio " + trip.nome, "carousel--light") +
+          '<span class="route-card__badge">1 dia</span>' +
+        "</div>" +
+        '<div class="route-card__body">' +
+          '<p class="route-card__meta"><span>1 dia</span><span class="dot" aria-hidden="true"></span><span>Passeio de 1 dia</span></p>' +
+          '<h3><a href="' + href + '">' + esc(trip.nome) + "</a></h3>" +
+          '<ul class="chips" aria-label="Resumo do passeio"><li class="chip">' + esc(trip.curto || "") + "</li></ul>" +
+          '<div class="route-card__price"><strong>' + esc(trip.preco) + "</strong>" +
+            (trip.detalhe ? "<span>" + esc(trip.detalhe) + "</span>" : "") +
+          "</div>" +
+          '<a class="btn btn--accent btn--block" href="' + href + '">Ver passeio completo ' + ICON.arrow + "</a>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
   function initRoutes() {
     var grid = document.querySelector("[data-routes-grid]");
     if (!grid) return;
     var routes = CH.roteiros || [];
-    grid.innerHTML = routes.map(routeCard).join("");
-    initCarousels(grid);
+    var dayTrips = CH.passeios || [];
+    grid.innerHTML = routes.map(routeCard).join("") + dayTrips.map(dayTripCard).join("");
 
     var days = document.querySelector("[data-filter-days]");
     var level = document.querySelector("[data-filter-level]");
@@ -351,11 +439,17 @@
       var shown = 0;
       cards.forEach(function (card) {
         var levels = (card.getAttribute("data-levels") || "").split(/\s+/);
-        var matchesDays = !dayValue || card.getAttribute("data-days") === dayValue;
+        var onlyDays = card.getAttribute("data-only-days");
+        var matchesDays = onlyDays
+          ? dayValue === onlyDays
+          : (!dayValue || card.getAttribute("data-days") === dayValue);
         var matchesLevel = !levelValue || levels.indexOf(levelValue) !== -1;
         var visible = matchesDays && matchesLevel;
         card.hidden = !visible;
-        if (visible) shown += 1;
+        if (visible) {
+          shown += 1;
+          initCarousels(card);
+        }
       });
       if (count) {
         count.textContent = shown + (shown === 1 ? " roteiro encontrado" : " roteiros encontrados");

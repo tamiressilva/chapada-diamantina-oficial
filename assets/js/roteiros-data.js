@@ -548,7 +548,7 @@
         ["assets/img/buracao-cachoeira-2.webp", "Visitante olhando a Cachoeira do Recanto Verde, no caminho para o Buracão", "Recanto Verde"],
         ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"],
         ["assets/img/fumacinha-capa.webp", "Cachoeira da Fumacinha caindo entre os paredões do cânion", "Cachoeira da Fumacinha"],
-        ["assets/img/fumacinha-canion.webp", "Cânion da Fumacinha, com o rio entre as pedras cobertas de musgo", "Cânion da Fumacinha"]
+        ["assets/img/fumacinha-canion.webp", "Cachoeira do Encontro: dois visitantes sentados nas pedras em frente à queda d'água", "Cachoeira do Encontro"]
       ],
       daysPlan: [
         ["Dia 1", "Cachoeira do Buracão", "O Buracão fica no Parque Natural Municipal do Espalhado. No caminho, passamos pela Cachoeira do Recanto Verde, pela Cachoeira das Orquídeas e por mirantes naturais, até o cânion e a grande queda. São aprox. 6 km no percurso total, dificuldade moderada, com travessia aquática pelo cânion usando colete salva-vidas. Após o passeio, retorno a Ibicoara para hospedagem, jantar e descanso.", "assets/img/buracao-canion.webp", "Cachoeira do Buracão vista de dentro do cânion"],
@@ -802,7 +802,7 @@
       fotos: [
         ["assets/img/fumacinha-capa.webp", "Cachoeira da Fumacinha caindo entre os paredões do cânion"],
         ["assets/img/fumacinha-2.webp", "Cachoeira da Fumacinha vista de outro ângulo"],
-        ["assets/img/fumacinha-canion.webp", "Cânion da Fumacinha, com o rio entre as pedras cobertas de musgo"]
+        ["assets/img/fumacinha-canion.webp", "Cachoeira do Encontro: dois visitantes sentados nas pedras em frente à queda d'água"]
       ]
     },
     {

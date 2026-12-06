@@ -167,11 +167,11 @@
       ],
       goodToKnow: [
         ["Sem carro? Sem problema", "A equipe espera por você na rodoviária na chegada e te deixa lá no retorno. Todo o transporte do roteiro está incluso.", "car"],
-        ["Parcela em até 6x no cartão", "O pagamento pode ser parcelado em até 6x no cartão de crédito, é só combinar as condições no WhatsApp.", "card"]
+        ["Divide no cartão", "O pagamento divide no cartão de crédito, é só combinar as condições no WhatsApp.", "card"]
       ],
       bring: ["Tênis ou bota de trilha já amaciados", "Roupa de banho e toalha leve", "Protetor solar e repelente", "Garrafa de água reutilizável", "Mochila pequena pros passeios"],
       notes: [],
-      priceNote: "Parcela em até 6x no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o roteiro.",
+      priceNote: "Divide no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o roteiro.",
       waText: "Olá, Wendell! Vi o roteiro Chapada Completa (8 dias) no site e quero saber os valores."
     },
 
@@ -256,7 +256,7 @@
         "O percurso, os atrativos visitados e as distâncias podem variar conforme a condição física do grupo, o clima e as condições das trilhas.",
         "Depois de fechar o trekking, você recebe pelo WhatsApp uma ficha completa com todas as orientações, incluindo a lista detalhada do que levar."
       ],
-      priceNote: "Parcela em até 6x no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o circuito.",
+      priceNote: "Divide no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o circuito.",
       faq: PATI_FAQ,
       waText: "Olá, Wendell! Vi o Circuito do Vale do Pati de 3 dias no site e quero esse roteiro!"
     },
@@ -351,7 +351,7 @@
         "A travessia exige bom condicionamento físico, disposição e preparo para caminhadas prolongadas. Depois da reserva, você recebe pelo WhatsApp uma ficha completa com equipamentos e roupas, orientações de segurança, alimentação e hidratação, preparo físico e cuidados com a mochila.",
         "A composição do pacote desta travessia é confirmada na contratação. Chama no WhatsApp que o Wendell passa tudo o que está incluído, conforme a sua data e o seu grupo."
       ],
-      priceNote: "Parcela em até 6x no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre a travessia.",
+      priceNote: "Divide no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre a travessia.",
       faq: PATI_FAQ,
       waText: "Olá, Wendell! Vi a Travessia do Vale do Pati de 5 dias no site e quero esse roteiro!"
     },
@@ -436,7 +436,7 @@
           "Atenção à segurança e às condições das trilhas"
         ]
       },
-      priceNote: "Parcela em até 6x no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o roteiro.",
+      priceNote: "Divide no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o roteiro.",
       waText: "Olá, Wendell! Vi o roteiro de 4 dias (Clássica) no site e quero saber os valores."
     },
 
@@ -568,7 +568,7 @@
       notes: [
         "Importante: a Fumacinha é exigente e requer bom condicionamento físico. As condições dos rios são avaliadas antes da saída e, em chuva forte ou risco de cabeça d'água, o passeio pode ser cancelado ou alterado. A visita ao Buracão também depende das condições de acesso e de segurança do parque."
       ],
-      priceNote: "Parcela em até 6x no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o roteiro.",
+      priceNote: "Divide no cartão. Chama o Wendell no WhatsApp pra fechar a sua data e tirar qualquer dúvida sobre o roteiro.",
       waText: "Olá, Wendell! Vi o roteiro Rotas das Cachoeiras (2 dias) no site e quero saber os valores."
     },
 
@@ -623,7 +623,7 @@
       ],
       goodToKnow: [
         ["Sem carro? Sem problema", "A equipe espera por você na rodoviária na chegada e te deixa lá no retorno. Todo o transporte do roteiro está incluso.", "car"],
-        ["Parcela em até 6x no cartão", "O pagamento pode ser parcelado em até 6x no cartão de crédito, é só combinar as condições no WhatsApp.", "card"]
+        ["Divide no cartão", "O pagamento divide no cartão de crédito, é só combinar as condições no WhatsApp.", "card"]
       ],
       bring: ["Tênis ou bota de trilha já amaciados", "Roupa de banho e toalha leve", "Protetor solar e repelente", "Garrafa de água reutilizável", "Mochila pequena pros passeios"],
       notes: [],

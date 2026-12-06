@@ -25,6 +25,8 @@
   --line-strong: #c9d5cc;
   --accent: #0a7168;
   --accent-dark: #964414;
+  --teal-dark: #085a52;
+  --brown-dark: #7a3410;
   --accent-soft: #fbeee5;
 
   /* tipografia */
@@ -231,7 +233,17 @@ button:disabled { cursor: default; opacity: 0.4; }
   background: var(--accent);
   color: #fff;
 }
-.btn--accent:hover { background: var(--accent-dark); color: #fff; }
+.btn--accent:hover { background: var(--teal-dark); color: #fff; }
+
+/* Botão marrom onde o fundo é verde ou escuro (o marrom do hover vira a cor base) */
+.hero__actions .btn--accent,
+.section--dark .btn--accent,
+.cta-final .btn--accent,
+.route-cta .btn--accent { background: var(--accent-dark); }
+.hero__actions .btn--accent:hover,
+.section--dark .btn--accent:hover,
+.cta-final .btn--accent:hover,
+.route-cta .btn--accent:hover { background: var(--brown-dark); color: #fff; }
 
 .btn--ghost {
   border-color: var(--line-strong);

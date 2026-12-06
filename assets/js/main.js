@@ -55,7 +55,6 @@
   }
 
   var ICON = {
-    arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
     chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -401,7 +400,7 @@
           (includes.length
             ? '<div class="includes-mini"><h4>' + esc(includesTitle) + "</h4><ul>" + includeItems + "</ul></div>"
             : "") +
-          '<a class="btn btn--accent btn--block" href="' + esc(pad(route.file)) + '">Ver roteiro completo ' + ICON.arrow + "</a>" +
+          '<a class="btn btn--accent btn--block" href="' + esc(pad(route.file)) + '">Ver roteiro completo'</a>" +
         "</div>" +
       "</article>"
     );
@@ -422,7 +421,7 @@
           '<div class="route-card__price"><strong>' + esc(trip.preco) + "</strong>" +
             (trip.detalhe ? "<span>" + esc(trip.detalhe) + "</span>" : "") +
           "</div>" +
-          '<a class="btn btn--accent btn--block" href="' + href + '">Ver passeio completo ' + ICON.arrow + "</a>" +
+          '<a class="btn btn--accent btn--block" href="' + href + '">Ver passeio completo'</a>" +
         "</div>" +
       "</article>"
     );

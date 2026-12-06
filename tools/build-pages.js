@@ -475,7 +475,7 @@ function routePage(route) {
         "</div>" +
         "<p>" + esc(route.priceNote) + "</p>" +
         '<a class="btn btn--accent btn--block" href="' + esc(waLink(route.waText)) + '" target="_blank" rel="noopener">' + I.wa + " Quero esse roteiro</a>" +
-        '<p class="booking__note">Parcelamos em até 6x no cartão</p>' +
+        '<p class="booking__note">Dividimos no cartão</p>' +
         (facts ? '<div class="booking__facts"><dl>' + facts + "</dl></div>" : "") +
       "</div>" +
     "</aside>";

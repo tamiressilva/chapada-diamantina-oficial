@@ -404,7 +404,7 @@ button:disabled { cursor: default; opacity: 0.4; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.hero__eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
+
 .hero h1 {
   max-width: 14ch;
   color: #fff;

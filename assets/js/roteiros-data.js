@@ -114,7 +114,6 @@
       cover: "assets/img/pati-vale.webp",
       coverAlt: "Vale do Pati visto de cima, com montanhas e vegetação",
       lead: "Oito dias para viver a Chapada inteira: Lençóis, Vale do Pati, Mucugê e Ibicoara, com hospedagem, transporte, refeições e fotos incluídos.",
-      quote: "“Cada roteiro foi pensado em cada um de vocês com carinho e com as melhores experiências.”",
       chips: ["Vale do Pati", "Poços cristalinos", "Fumacinha e Buracão"],
       facts: [
         ["Duração", "8 dias"],

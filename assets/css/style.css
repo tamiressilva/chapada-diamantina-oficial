@@ -1422,6 +1422,8 @@ button:disabled { cursor: default; opacity: 0.4; }
 .route-media { width: 100%; max-width: 100%; min-width: 0; border-radius: var(--r-lg); overflow: hidden; }
 .route-media .carousel__track { aspect-ratio: 4 / 3; }
 .route-media .carousel__slide img { min-height: 100%; }
+.route-media.carousel--portrait { max-width: 28rem; margin-inline: auto; }
+.route-media.carousel--portrait .carousel__track { aspect-ratio: 9 / 16; }
 .route-media .carousel__dots {
   position: static;
   left: auto;

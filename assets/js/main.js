@@ -183,14 +183,23 @@
   }
 
   /* ---------- carrosséis ---------- */
-  function carouselMarkup(images, label, extraClass) {
+  function carouselMarkup(images, label, extraClass, gallery) {
     if (!images || !images.length) return "";
     var slides = images.map(function (image, index) {
-      return (
-        '<div class="carousel__slide">' +
-          '<img src="' + esc(pad(image[0])) + '" alt="' + esc(image[1]) + '" width="1200" height="900" loading="lazy" decoding="async">' +
-        "</div>"
-      );
+      var img =
+        '<img src="' + esc(pad(image[0])) + '" alt="' + esc(image[1]) + '" width="1200" height="900" loading="lazy" decoding="async">';
+      if (gallery) {
+        var caption = image[2] || image[1] || "";
+        return (
+          '<div class="carousel__slide">' +
+            '<button class="carousel__zoom" type="button" data-lightbox-item data-gallery="' + esc(gallery) + '" data-full="' + esc(pad(image[0])) + '" data-caption="' + esc(caption) + '" aria-label="Ampliar foto: ' + esc(caption) + '">' +
+              img +
+              '<span class="carousel__caption">' + esc(caption) + "</span>" +
+            "</button>" +
+          "</div>"
+        );
+      }
+      return '<div class="carousel__slide">' + img + "</div>";
     }).join("");
     return (
       '<div class="carousel ' + (extraClass || "") + '" data-carousel role="group" aria-label="' + esc(label || "Fotos") + '" aria-roledescription="carrossel">' +
@@ -377,7 +386,7 @@
     return (
       '<article class="route-card reveal" data-days="' + esc(route.bucket) + '" data-levels="' + esc((route.levels || []).join(" ")) + '">' +
         '<div class="route-card__media">' +
-          carouselMarkup(route.images.slice(0, 6), "Fotos do roteiro " + route.name, "carousel--light") +
+          carouselMarkup(route.images.slice(0, 6), "Fotos do roteiro " + route.name, "carousel--light", route.slug) +
           '<span class="route-card__badge">' + esc(route.daysLabel) + "</span>" +
         "</div>" +
         '<div class="route-card__body">' +
@@ -411,7 +420,7 @@
     return (
       '<article class="route-card route-card--day reveal" data-days="1" data-only-days="1" data-levels="" hidden>' +
         '<div class="route-card__media">' +
-          carouselMarkup((trip.fotos || []).slice(0, 6), "Fotos do passeio " + trip.nome, "carousel--light") +
+          carouselMarkup((trip.fotos || []).slice(0, 6), "Fotos do passeio " + trip.nome, "carousel--light", "passeio-" + trip.slug) +
           '<span class="route-card__badge">1 dia</span>' +
         "</div>" +
         '<div class="route-card__body">' +

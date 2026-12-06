@@ -2163,6 +2163,11 @@ button:disabled { cursor: default; opacity: 0.4; }
   .story-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+/* No celular o grid de 3 vira 2 colunas: a última foto ocupa a fileira inteira */
+@media (max-width: 39.99rem) {
+  .story-grid--three > :last-child { grid-column: 1 / -1; }
+}
+
 /* Botões dos cards de roteiro alinhados na base do card */
 .route-card__body > .btn--block { margin-top: auto; }
 .route-card__body .includes-mini { margin-bottom: var(--s3); }

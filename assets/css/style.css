@@ -239,10 +239,12 @@ button:disabled { cursor: default; opacity: 0.4; }
 .hero__actions .btn--accent,
 .section--dark .btn--accent,
 .cta-final .btn--accent,
+.route-hero .btn--accent,
 .route-cta .btn--accent { background: var(--accent-dark); }
 .hero__actions .btn--accent:hover,
 .section--dark .btn--accent:hover,
 .cta-final .btn--accent:hover,
+.route-hero .btn--accent:hover,
 .route-cta .btn--accent:hover { background: var(--brown-dark); color: #fff; }
 
 .btn--ghost {

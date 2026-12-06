@@ -364,7 +364,7 @@
 
   /* ---------- cards de roteiro na home ---------- */
   function routeCard(route) {
-    var includes = (route.cardIncludes || route.includes || (route.extras && route.extras.items) || []).slice(0, 5);
+    var includes = ((route.cardIncludes && route.cardIncludes.length) ? route.cardIncludes : ((route.includes && route.includes.length) ? route.includes : ((route.extras && route.extras.items) || []))).slice(0, 5);
     var includesTitle = route.cardIncludes ? (route.cardIncludesTitle || "O que está no roteiro") : "O que está incluso";
     var meta = [route.duration, route.levelChip || route.levelText].filter(Boolean).join(" · ");
     var chips = (route.chips || []).slice(0, 3).map(function (chip) {

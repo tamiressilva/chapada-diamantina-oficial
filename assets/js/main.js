@@ -400,7 +400,7 @@
           (includes.length
             ? '<div class="includes-mini"><h4>' + esc(includesTitle) + "</h4><ul>" + includeItems + "</ul></div>"
             : "") +
-          '<a class="btn btn--accent btn--block" href="' + esc(pad(route.file)) + '">Ver roteiro completo'</a>" +
+          '<a class="btn btn--accent btn--block" href="' + esc(pad(route.file)) + '">Ver roteiro completo' + "</a>" +
         "</div>" +
       "</article>"
     );
@@ -421,7 +421,7 @@
           '<div class="route-card__price"><strong>' + esc(trip.preco) + "</strong>" +
             (trip.detalhe ? "<span>" + esc(trip.detalhe) + "</span>" : "") +
           "</div>" +
-          '<a class="btn btn--accent btn--block" href="' + href + '">Ver passeio completo'</a>" +
+          '<a class="btn btn--accent btn--block" href="' + href + '">Ver passeio completo' + "</a>" +
         "</div>" +
       "</article>"
     );

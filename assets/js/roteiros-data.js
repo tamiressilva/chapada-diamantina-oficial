@@ -717,8 +717,8 @@
       priceConsult: false,
       bases: "Hospedagem em Mucugê",
       group: "Atendimento personalizado",
-      cover: "assets/img/uvva-interior.webp",
-      coverAlt: "Salão da Vinícola UVVA, em Mucugê, com vista para os vinhedos",
+      cover: "assets/img/projeto-sempre-viva.webp",
+      coverAlt: "Projeto Sempre-Viva: poço de águas avermelhadas entre as pedras, com clientes no banho",
       lead: "Quatro dias com hospedagem em Mucugê e atendimento personalizado: os poços cristalinos, enoturismo na Vinícola UVVA, o Buracão e o Projeto Sempre-Viva, no seu ritmo.",
       chips: ["Vinícola UVVA", "Poços cristalinos", "Sempre-Viva"],
       facts: [
@@ -728,6 +728,7 @@
         ["Ritmo", "No seu tempo"]
       ],
       images: [
+        ["assets/img/projeto-sempre-viva.webp", "Projeto Sempre-Viva: poço de águas avermelhadas entre as pedras, com clientes no banho", "Projeto Sempre-Viva"],
         ["assets/img/mucuge-1.webp", "Praça de Mucugê à noite, com a igreja iluminada", "Mucugê"],
         ["assets/img/poco-azul-flutuacao.webp", "Flutuação nas águas cristalinas do Poço Azul", "Poço Azul"],
         ["assets/img/poco-encantado-capa.webp", "Poço Encantado com o feixe de luz sobre as águas azuis", "Poço Encantado"],
@@ -738,7 +739,6 @@
         ["assets/img/buracao-rapel.webp", "Cliente fazendo rapel ao lado da queda da Cachoeira do Buracão", "Rapel no Buracão"],
         ["assets/img/buracao-familia.webp", "Família de visitantes na Cachoeira do Recanto Verde, no caminho para o Buracão", "Recanto Verde"],
         ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"],
-        ["assets/img/projeto-sempre-viva.webp", "Projeto Sempre-Viva: poço de águas avermelhadas entre as pedras, com clientes no banho", "Projeto Sempre-Viva"]
       ],
       daysPlan: [
         ["Dia 1", "Mucugê, Poço Azul e Poço Encantado", "O primeiro dia é para conhecer a cidade de Mucugê, nossa base no roteiro, e os dois poços mais famosos da Chapada: o Poço Azul, de águas cristalinas, e o Poço Encantado, uma das maiores belezas naturais da região.", "assets/img/poco-azul-grupo.webp", "Grupo de visitantes no Poço Azul"],

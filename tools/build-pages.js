@@ -330,12 +330,24 @@ function routePage(route) {
               body = "<p>" + esc(day[2]) + "</p>";
             }
             if (day[3]) {
-              var dayCaption = day[4] || "";
+              var dayPhotos = [[day[3], day[4] || ""]];
+              if (Array.isArray(day[5])) {
+                day[5].forEach(function (extra) {
+                  if (extra && extra[0]) dayPhotos.push([extra[0], extra[1] || ""]);
+                });
+              }
               body +=
-                '<button class="day-item__zoom" type="button" data-lightbox-item data-gallery="' + esc(route.slug) + '" data-full="../' + esc(day[3]) + '" data-caption="' + esc(dayCaption) + '" aria-label="Ampliar foto' + (dayCaption ? ": " + esc(dayCaption) : "") + '">' +
-                  '<img src="../' + esc(day[3]) + '" alt="' + esc((dayCaption || "Paisagem da Chapada Diamantina") + " - " + day[1]) + '" width="1200" height="675" loading="lazy" decoding="async">' +
-                  (dayCaption ? '<span class="day-item__caption">' + esc(dayCaption) + "</span>" : "") +
-                "</button>";
+                '<div class="day-photos">' +
+                dayPhotos.map(function (photo) {
+                  var caption = photo[1] || "";
+                  return (
+                    '<button class="day-item__zoom" type="button" data-lightbox-item data-gallery="' + esc(route.slug) + '" data-full="../' + esc(photo[0]) + '" data-caption="' + esc(caption) + '" aria-label="Ampliar foto' + (caption ? ": " + esc(caption) : "") + '">' +
+                      '<img src="../' + esc(photo[0]) + '" alt="' + esc((caption || "Paisagem da Chapada Diamantina") + " - " + day[1]) + '" width="1200" height="675" loading="lazy" decoding="async">' +
+                      (caption ? '<span class="day-item__caption">' + esc(caption) + "</span>" : "") +
+                    "</button>"
+                  );
+                }).join("") +
+                "</div>";
             }
             if (!body) body = "<p>Dia livre para aproveitar a região no seu ritmo, com orientação da equipe.</p>";
             return (

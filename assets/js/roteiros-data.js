@@ -138,8 +138,8 @@
       daysPlan: [
         ["Dia 1", "Chegada a Lençóis e primeiro passeio", "Recepção na rodoviária ou busca na pousada, com as bagagens deixadas na hospedagem. O primeiro passeio depende do horário de chegada: Opção 1, Gruta da Pratinha, de águas cristalinas, passeio tranquilo e sem trilha. Opção 2, Morro do Pai Inácio, com caminhada de aprox. 15 min, vista panorâmica e pôr do sol.", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha"],
         ["Dia 2", "Cachoeira do Mosquito e Poço do Diabo", "Dia de banho na Cachoeira do Mosquito, cercada por paredões rochosos, e no Poço do Diabo, de águas escuras. Ao final dos passeios, retorno a Lençóis.", "assets/img/mosquito-capa.webp", "Cachoeira do Mosquito"],
-        ["Dia 3", "Poço Azul e Poço Encantado, rumo a Mucugê", "Flutuação nas águas cristalinas do Poço Azul e visita ao Poço Encantado, uma das paisagens subterrâneas mais impressionantes da Chapada. Lá o passeio é contemplativo, sem banho. Depois, seguimos viagem para a região de Mucugê.", "assets/img/poco-azul-flutuacao.webp", "Flutuação no Poço Azul"],
-        ["Dias 4, 5 e 6", "Trekking no Vale do Pati", "Três dias de caminhada, com aprox. 38 km no total, entre paisagens, cachoeiras e mirantes de um dos trekkings mais impressionantes do Brasil. Pernoites nas casas dos moradores nativos, contato com a cultura local e três dias sem sinal de celular. As bagagens que não são necessárias no trekking ficam no veículo, conforme combinado.", "assets/img/pati-vale.webp", "Vale do Pati"],
+        ["Dia 3", "Poço Azul e Poço Encantado, rumo a Mucugê", "Flutuação nas águas cristalinas do Poço Azul e visita ao Poço Encantado, uma das paisagens subterrâneas mais impressionantes da Chapada. Lá o passeio é contemplativo, sem banho. Depois, seguimos viagem para a região de Mucugê.", "assets/img/poco-azul-flutuacao.webp", "Flutuação no Poço Azul", [["assets/img/poco-encantado-capa.webp", "Poço Encantado"]]],
+        ["Dias 4, 5 e 6", "Trekking no Vale do Pati", "Três dias de caminhada, com aprox. 38 km no total, entre paisagens, cachoeiras e mirantes de um dos trekkings mais impressionantes do Brasil. Pernoites nas casas dos moradores nativos, contato com a cultura local e três dias sem sinal de celular. As bagagens que não são necessárias no trekking ficam no veículo, conforme combinado.", "assets/img/pati-vale.webp", "Vale do Pati", [["assets/img/pati-cachoeira.webp", "Cachoeiras do vale"]]],
         ["Dia 7", "Cachoeira do Buracão, em Ibicoara", "Um cenário espetacular: cânion estreito e paredões gigantescos. Trilha de aprox. 3 km, travessia pelo cânion e banho conforme as condições de segurança.", "assets/img/buracao-canion.webp", "Cachoeira do Buracão vista de dentro do cânion"],
         ["Dia 8", "Cachoeira da Fumacinha", "Para fechar a viagem, uma das cachoeiras mais selvagens da Chapada: 18 km no total (9 km de ida e 9 km de volta), nível difícil, por terrenos irregulares e travessias. Desafiadora e recompensadora.", "assets/img/fumacinha-capa.webp", "Cachoeira da Fumacinha"]
       ],
@@ -217,7 +217,7 @@
       ],
       daysPlan: [
         ["Dia 1", "Entrada no Vale do Pati", "Começamos pela Vila do Guiné, um dos principais acessos ao vale. Subida da Serra dos Aleixos, travessia pelos Gerais do Rio Preto, contemplação das paisagens e dos grandes paredões e visita aos mirantes do Cachoeirão por cima, com paradas para fotografias. Ao final do dia, chegada à primeira casa de apoio: noite de descanso e contato com a hospitalidade dos moradores nativos.", "assets/img/pati-mirante.webp", "Mirante do Vale do Pati"],
-        ["Dia 2", "Morro do Castelo e cachoeiras", "O dia é da Gruta do Castelo, uma passagem natural por dentro da montanha, com mirantes do vale pelo caminho. Também é dia de conhecer as cachoeiras do Rio Pati, conforme as condições. No fim do dia, retorno à casa de apoio para jantar e descansar.", "assets/img/pati-gruta.webp", "Gruta do Castelo, no Vale do Pati"],
+        ["Dia 2", "Morro do Castelo e cachoeiras", "O dia é da Gruta do Castelo, uma passagem natural por dentro da montanha, com mirantes do vale pelo caminho. Também é dia de conhecer as cachoeiras do Rio Pati, conforme as condições. No fim do dia, retorno à casa de apoio para jantar e descansar.", "assets/img/pati-gruta.webp", "Gruta do Castelo, no Vale do Pati", [["assets/img/pati-cachoeira.webp", "Cachoeiras do vale"]]],
         ["Dia 3", "Mirante do Pati e retorno", [
           "Após o café da manhã, organizaremos nossas mochilas e nos despediremos da casa de apoio onde passamos nossas duas noites de hospedagem.",
           "Iniciaremos nossa caminhada de retorno, passando pelo Mirante do Pati, um dos pontos mais especiais da região. Teremos a oportunidade de contemplar uma vista incrível das montanhas, dos vales e dos grandes paredões da Chapada Diamantina.",
@@ -319,7 +319,7 @@
           "Será um dia especial para aproveitar as águas naturais, registrar fotografias e viver mais momentos de conexão com a natureza.",
           "Após as visitas, seguiremos para nossa hospedagem, onde poderemos descansar e aproveitar mais uma noite no coração do Vale do Pati."
         ], "assets/img/pati-gruta.webp", "Gruta do Castelo, no Vale do Pati"],
-        ["Dia 4", "Pati de Baixo e Poço da Árvore", "Um dia mais tranquilo, na região menos movimentada do vale. Caminhada pelo interior do Pati, visita ao Poço da Árvore, banhos nas piscinas naturais e contato com a comunidade local. Quarta noite no Vale.", "assets/img/pati-rio.webp", "Rio Pati cortando o vale"],
+        ["Dia 4", "Pati de Baixo e Poço da Árvore", "Um dia mais tranquilo, na região menos movimentada do vale. Caminhada pelo interior do Pati, visita ao Poço da Árvore, banhos nas piscinas naturais e contato com a comunidade local. Quarta noite no Vale.", "assets/img/pati-rio.webp", "Rio Pati cortando o vale", [["assets/img/pati-cachoeira.webp", "Cachoeiras do vale"]]],
         ["Dia 5", "Ladeira do Império e saída por Andaraí", "A travessia termina pela histórica Ladeira do Império, antigo caminho de tropeiros e moradores, entre caminhos de pedra e as paisagens da Serra do Sincorá. Mirantes com vista para Andaraí e descida até a cidade, onde a travessia se encerra.", "assets/img/pati-por-do-sol.webp", "Paisagem do Vale do Pati"]
       ],
       summary: {
@@ -397,8 +397,8 @@
         ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"]
       ],
       daysPlan: [
-        ["Dia 1", "Chegada a Lençóis, Pratinha e Pai Inácio", "Recepção na rodoviária ou no aeroporto de Lençóis, conforme o seu meio de transporte. O primeiro passeio depende do horário de chegada: Gruta da Pratinha, de águas extremamente cristalinas, com banho e contemplação, em passeio tranquilo e sem trilha longa; e Morro do Pai Inácio, com caminhada curta de aprox. 15 min até o topo, vista panorâmica e pôr do sol, se as condições permitirem.", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha"],
-        ["Dia 2", "Poço Azul e Poço Encantado, rumo a Ibicoara", "Viagem em direção ao sul da Chapada. No Poço Azul, flutuação em águas cristalinas com os equipamentos apropriados, em um cenário subterrâneo impressionante. No Poço Encantado, um lago subterrâneo com efeito de iluminação natural: a visita é contemplativa, sem banho. Após os passeios, seguimos para Ibicoara, onde ficamos hospedados.", "assets/img/poco-azul-flutuacao.webp", "Flutuação no Poço Azul"],
+        ["Dia 1", "Chegada a Lençóis, Pratinha e Pai Inácio", "Recepção na rodoviária ou no aeroporto de Lençóis, conforme o seu meio de transporte. O primeiro passeio depende do horário de chegada: Gruta da Pratinha, de águas extremamente cristalinas, com banho e contemplação, em passeio tranquilo e sem trilha longa; e Morro do Pai Inácio, com caminhada curta de aprox. 15 min até o topo, vista panorâmica e pôr do sol, se as condições permitirem.", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha", [["assets/img/pai-inacio-capa.webp", "Morro do Pai Inácio"]]],
+        ["Dia 2", "Poço Azul e Poço Encantado, rumo a Ibicoara", "Viagem em direção ao sul da Chapada. No Poço Azul, flutuação em águas cristalinas com os equipamentos apropriados, em um cenário subterrâneo impressionante. No Poço Encantado, um lago subterrâneo com efeito de iluminação natural: a visita é contemplativa, sem banho. Após os passeios, seguimos para Ibicoara, onde ficamos hospedados.", "assets/img/poco-azul-flutuacao.webp", "Flutuação no Poço Azul", [["assets/img/poco-encantado-capa.webp", "Poço Encantado"]]],
         ["Dia 3", "Cachoeira da Fumacinha", "Um dos dias mais desafiadores do roteiro: 18 km no total (9 km de ida e 9 km de volta), nível difícil, por terrenos irregulares, pedras e travessias naturais, até uma das cachoeiras mais selvagens e imponentes da Chapada.", "assets/img/fumacinha-capa.webp", "Cachoeira da Fumacinha"],
         ["Dia 4", "Cachoeira do Buracão e encerramento", "Uma queda monumental entre paredões e cânion: trilha de aprox. 3 km, contato com a vegetação nativa, travessia pelo cânion e possibilidade de banho conforme as condições de segurança. O roteiro se encerra em Ibicoara e, conforme o horário combinado, organizamos o seu deslocamento de Ibicoara até Salvador.", "assets/img/buracao-canion.webp", "Cachoeira do Buracão vista de dentro do cânion"]
       ],
@@ -479,7 +479,7 @@
         ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"]
       ],
       daysPlan: [
-        ["Dia 1", "Poço Encantado e Poço Azul", "Começamos pelo Poço Encantado: um lago subterrâneo de águas extremamente cristalinas, com contemplação das águas azuladas, visita à caverna e o fenômeno de iluminação natural, quando as condições permitem. Lá não é permitido banho. Depois, o Poço Azul, com flutuação em águas cristalinas usando os equipamentos apropriados, dentro de uma gruta natural. Ao final do dia, seguimos para a hospedagem em Ibicoara.", "assets/img/poco-encantado-capa.webp", "Poço Encantado"],
+        ["Dia 1", "Poço Encantado e Poço Azul", "Começamos pelo Poço Encantado: um lago subterrâneo de águas extremamente cristalinas, com contemplação das águas azuladas, visita à caverna e o fenômeno de iluminação natural, quando as condições permitem. Lá não é permitido banho. Depois, o Poço Azul, com flutuação em águas cristalinas usando os equipamentos apropriados, dentro de uma gruta natural. Ao final do dia, seguimos para a hospedagem em Ibicoara.", "assets/img/poco-encantado-capa.webp", "Poço Encantado", [["assets/img/poco-azul-flutuacao.webp", "Poço Azul"]]],
         ["Dia 2", "Cachoeira da Fumacinha", "Dia da Fumacinha, uma das cachoeiras mais selvagens da Chapada: 18 km no total (9 km de ida e 9 km de volta), nível difícil, por pedras, terrenos irregulares e travessias de rios. No fim do dia, retorno à hospedagem em Ibicoara.", "assets/img/fumacinha-capa.webp", "Cachoeira da Fumacinha"],
         ["Dia 3", "Cachoeira do Buracão", "Fechamos com o Buracão: caminhada de aprox. 6 km no percurso total, passando pela Cachoeira das Orquídeas e pelo Recanto Verde, conforme as condições e o percurso. Travessia pelo cânion, contemplação e possibilidade de banho com equipamentos de segurança e o acompanhamento do guia. Retorno a Ibicoara.", "assets/img/buracao-canion.webp", "Cachoeira do Buracão vista de dentro do cânion"]
       ],
@@ -548,7 +548,7 @@
         ["assets/img/buracao-cachoeira-2.webp", "Visitante olhando a Cachoeira do Recanto Verde, no caminho para o Buracão", "Recanto Verde"],
         ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"],
         ["assets/img/fumacinha-capa.webp", "Cachoeira da Fumacinha caindo entre os paredões do cânion", "Cachoeira da Fumacinha"],
-        ["assets/img/fumacinha-canion.webp", "Cachoeira do Encontro: dois visitantes sentados nas pedras em frente à queda d'água", "Cachoeira do Encontro"]
+        ["assets/img/fumacinha-canion.webp", "Cânion da Fumacinha, com o rio entre as pedras cobertas de musgo", "Cânion da Fumacinha"]
       ],
       daysPlan: [
         ["Dia 1", "Cachoeira do Buracão", "O Buracão fica no Parque Natural Municipal do Espalhado. No caminho, passamos pela Cachoeira do Recanto Verde, pela Cachoeira das Orquídeas e por mirantes naturais, até o cânion e a grande queda. São aprox. 6 km no percurso total, dificuldade moderada, com travessia aquática pelo cânion usando colete salva-vidas. Após o passeio, retorno a Ibicoara para hospedagem, jantar e descanso.", "assets/img/buracao-canion.webp", "Cachoeira do Buracão vista de dentro do cânion"],
@@ -606,9 +606,9 @@
         ["assets/img/uvva-interior.webp", "Salão da Vinícola UVVA, em Mucugê, com vista para os vinhedos", "Vinícola UVVA"]
       ],
       daysPlan: [
-        ["Dia 1", "Fazenda Pratinha + Morro do Pai Inácio", "", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha"],
+        ["Dia 1", "Fazenda Pratinha + Morro do Pai Inácio", "", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha", [["assets/img/pai-inacio-capa.webp", "Morro do Pai Inácio"]]],
         ["Dia 2", "Cachoeira do Mosquito", "", "assets/img/mosquito-capa.webp", "Cachoeira do Mosquito"],
-        ["Dia 3", "Poço Azul + Poço Encantado", "", "assets/img/poco-azul-flutuacao.webp", "Poço Azul"],
+        ["Dia 3", "Poço Azul + Poço Encantado", "", "assets/img/poco-azul-flutuacao.webp", "Poço Azul", [["assets/img/poco-encantado-capa.webp", "Poço Encantado"]]],
         ["Dia 4", "Vinícola UVVA, em Mucugê", "", "assets/img/uvva-interior.webp", "Vinícola UVVA"]
       ],
       summary: null,
@@ -667,10 +667,10 @@
         ["assets/img/cachoeira-fumaca-cliente.webp", "Cliente no mirante olhando a Cachoeira da Fumaça, com arco-íris na névoa", "Cachoeira da Fumaça"]
       ],
       daysPlan: [
-        ["Dia 1", "Pratinha e Morro do Pai Inácio", "Na Gruta da Pratinha, águas cristalinas de tonalidade azulada para banho e contemplação, com possibilidade de atividades opcionais no atrativo. Depois, o Morro do Pai Inácio: caminhada curta até o topo, vista panorâmica e pôr do sol, se as condições permitirem.", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha"],
+        ["Dia 1", "Pratinha e Morro do Pai Inácio", "Na Gruta da Pratinha, águas cristalinas de tonalidade azulada para banho e contemplação, com possibilidade de atividades opcionais no atrativo. Depois, o Morro do Pai Inácio: caminhada curta até o topo, vista panorâmica e pôr do sol, se as condições permitirem.", "assets/img/pratinha-lagoa.webp", "Fazenda Pratinha", [["assets/img/pai-inacio-capa.webp", "Morro do Pai Inácio"]]],
         ["Dia 2", "Cachoeira do Mosquito e Poço do Diabo", "A Cachoeira do Mosquito é uma queda cercada por paredões rochosos, com piscinas naturais para banho. Na sequência, o Poço do Diabo, na região do Rio Mucugezinho, procurado para banho e contemplação. Retorno para Lençóis.", "assets/img/mosquito-capa.webp", "Cachoeira do Mosquito"],
         ["Dia 3", "Cachoeira da Fumaça, pelo Vale do Capão", "Saída em direção ao Vale do Capão, onde começa a trilha até o mirante da Cachoeira da Fumaça, uma das maiores do Brasil, com aprox. 340 m de altura. São 12 km no total (6 km de ida e 6 km de volta), dificuldade moderada a difícil, com subida inicial íngreme e caminhada pelos Gerais, até a vista da queda e dos paredões no alto. Retorno para Lençóis.", "assets/img/cachoeira-fumaca.webp", "Cachoeira da Fumaça"],
-        ["Dia 4", "Poço Azul e Poço Encantado", "No último dia, o Poço Azul, com flutuação em águas cristalinas, e o Poço Encantado, um lago subterrâneo de transparência impressionante e fenômeno de iluminação natural. Lá a visita é contemplativa, sem banho. Retorno para Lençóis.", "assets/img/poco-azul-flutuacao.webp", "Flutuação no Poço Azul"]
+        ["Dia 4", "Poço Azul e Poço Encantado", "No último dia, o Poço Azul, com flutuação em águas cristalinas, e o Poço Encantado, um lago subterrâneo de transparência impressionante e fenômeno de iluminação natural. Lá a visita é contemplativa, sem banho. Retorno para Lençóis.", "assets/img/poco-azul-flutuacao.webp", "Flutuação no Poço Azul", [["assets/img/poco-encantado-capa.webp", "Poço Encantado"]]]
       ],
       summary: {
         title: "Resumo do roteiro",
@@ -741,7 +741,7 @@
         ["assets/img/buracao-recanto.webp", "Cachoeira das Orquídeas, no caminho para o Buracão", "Cachoeira das Orquídeas"],
       ],
       daysPlan: [
-        ["Dia 1", "Mucugê, Poço Azul e Poço Encantado", "O primeiro dia é para conhecer a cidade de Mucugê, nossa base no roteiro, e os dois poços mais famosos da Chapada: o Poço Azul, de águas cristalinas, e o Poço Encantado, uma das maiores belezas naturais da região.", "assets/img/poco-azul-grupo.webp", "Grupo de visitantes no Poço Azul"],
+        ["Dia 1", "Mucugê, Poço Azul e Poço Encantado", "O primeiro dia é para conhecer a cidade de Mucugê, nossa base no roteiro, e os dois poços mais famosos da Chapada: o Poço Azul, de águas cristalinas, e o Poço Encantado, uma das maiores belezas naturais da região.", "assets/img/poco-azul-grupo.webp", "Grupo de visitantes no Poço Azul", [["assets/img/mucuge-1.webp", "Mucugê"], ["assets/img/poco-encantado-capa.webp", "Poço Encantado"]]],
         ["Dia 2", "Vinícola UVVA", "Visita à Vinícola UVVA, um empreendimento de alto padrão em meio às paisagens da Chapada. O tour apresenta a produção de vinhos da casa, em uma experiência de enoturismo com possibilidade de degustação.", "assets/img/uvva-interior.webp", "Salão da Vinícola UVVA"],
         ["Dia 3", "Cachoeira do Buracão", "Dia de aventura no Buracão: trilha em meio à natureza, travessia pelo cânion e banho na grande queda, com todo o acompanhamento da equipe.", "assets/img/buracao-canion.webp", "Cachoeira do Buracão vista de dentro do cânion"],
         ["Dia 4", "Projeto Sempre-Viva, em Mucugê", "Para fechar, o Projeto Sempre-Viva, em Mucugê: trilha leve de aprox. 1 km para conhecer a história e a beleza da Sempre-Viva, a planta símbolo da região. Um momento para relaxar e se refrescar nas águas.", "assets/img/projeto-sempre-viva.webp", "Projeto Sempre-Viva"]
@@ -802,7 +802,7 @@
       fotos: [
         ["assets/img/fumacinha-capa.webp", "Cachoeira da Fumacinha caindo entre os paredões do cânion"],
         ["assets/img/fumacinha-2.webp", "Cachoeira da Fumacinha vista de outro ângulo"],
-        ["assets/img/fumacinha-canion.webp", "Cachoeira do Encontro: dois visitantes sentados nas pedras em frente à queda d'água"]
+        ["assets/img/fumacinha-canion.webp", "Cânion da Fumacinha, com o rio entre as pedras cobertas de musgo"]
       ]
     },
     {

@@ -816,6 +816,21 @@ button:disabled { cursor: default; opacity: 0.4; }
   box-shadow: var(--shadow-card);
 }
 .route-card__media { background: var(--sand-050); }
+
+/* Legenda e contador escuros no card + pontinhos abaixo da foto (não em cima da legenda) */
+.route-card__media .carousel__caption { background: rgba(8, 37, 29, 0.6); color: #fff; }
+.route-card__media .carousel__count { background: rgba(8, 37, 29, 0.68); color: #fff; }
+.route-card__media .carousel__dots {
+  position: static;
+  left: auto;
+  bottom: auto;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0.45rem 0.4rem 0.55rem;
+  transform: none;
+}
 .route-card__media .carousel__track { aspect-ratio: 4 / 3; }
 .route-card__media .carousel__slide { position: relative; }
 .route-card__badge {
